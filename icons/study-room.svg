@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Pixel open study book</title>
+  <path fill="#000" d="M2 7h11v2h6V7h11v20H19v2h-6v-2H2z"/>
+  <path fill="#000080" d="M3 9h10v2h6V9h10v17H19v2h-6v-2H3z"/>
+  <path fill="#fff" d="M4 5h8v1h3v18h-3v-1H4zm13 1h3V5h8v18h-8v1h-3z"/>
+  <path fill="#dfdfdf" d="M5 6h7v1h2v15h-2v-1H5zm13 1h2V6h7v15h-7v1h-2z"/>
+  <path fill="#808080" d="M6 9h6v1H6zm0 3h6v1H6zm0 3h6v1H6zm0 3h4v1H6zm14-9h5v1h-5zm0 3h5v1h-5zm0 3h5v1h-5z"/>
+  <path fill="#800000" d="M22 17h3v9l-1-1-2 1z"/>
+  <path fill="#c0c0c0" d="M15 8h2v18h-2z"/>
+</svg>
