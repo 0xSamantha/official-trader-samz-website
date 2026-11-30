@@ -5,6 +5,7 @@ Verified existing browser destinations by reading the served HTML:
 - Stardew Toolkit: https://0xsamantha.github.io/stardew-valley-toolkit/.
 - TS Visualizer: https://0xsamantha.github.io/audio-visualizer/ (title TS Visualizer; demo, file, microphone modes). Opens externally so audio permissions and its own visual identity are preserved.
 - Dragon Slayer: existing local game/game.html and existing managed game window.
+- Motion Detector: https://0xsamantha.github.io/motion-detector/ (GitHub Pages, repository 0xSamantha/motion-detector). Frame differencing in OpenCV.js/WASM: camera, shared window, video file, and a synthetic demo room. Static files, no build step. Card states that boxes mark changed pixels rather than people or objects.
 
 Installable/source projects verified through public repository READMEs:
 - https://github.com/0xSamantha/toolkit-builder#readme — Fieldkit, dependency-free reusable static toolkit source, not a verified hosted app.
