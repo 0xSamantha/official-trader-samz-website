@@ -2,6 +2,8 @@
 
 Rendered design QA of the retro desktop, measured rather than eyeballed. Every number below comes from the live page in headless Chrome at a real HTTP origin: computed styles, CSSOM rules, element rectangles, canvas font metrics and screenshots. Nothing here is inferred from reading the source alone, and no site file was changed to produce it. PROJECT_AUDIT.md recorded that rendered visual QA was not possible at the time; this audit closes that gap for the current checkout.
 
+Three findings — P1, P2 and P9 — were fixed in `styles.css` after this audit was measured. Each carries a **Fixed** note with the post-fix reading from a second run of the same harness, and its main text is kept as the pre-fix record, so `styles.css` line references cite the pre-fix file.
+
 ## How it was measured, and how to re-run it
 
 The harness lives in `tools/design-audit/` and is repo-relative, so it runs from a clean clone:
@@ -24,23 +26,27 @@ Coverage: 1440×900, 1280×800, 1024×768, 768×1024, 390×844, 320×568, 844×3
 
 ## P1. Start-menu hover and Shut Down hover render white-on-silver (invisible)
 
-`.start-menu a:hover` (styles.css:638-641) and `.shut-down-option:hover` (styles.css:669-672) both declare `background-color: var(--window-header); color: white;`. `--window-header` is never defined: `:root` in styles.css:8-13 defines four tokens, none of them this one, and 98.css defines no custom properties at all. The CSSOM scan reports it as the only undefined property in use.
+**Fixed.** `--window-header: #000080` is now declared in `:root` (styles.css:12) — the value `.window-header` had hard-coded. Re-measured with the same harness, `desktop-1440-start-hover` reports `hoverRow` `#ffffff` on `#000080`, ratio **16.01**, and `css.undefinedVars` is empty. The text below is the pre-fix reading.
+
+`.start-menu a:hover` (styles.css:638-641) and `.shut-down-option:hover` (styles.css:669-672) both declare `background-color: var(--window-header); color: white;`. `--window-header` was never defined: `:root` (styles.css:8-13) declared four tokens, none of them this one, and 98.css declares none at all — checked by fetching `98.css@0.1.21/dist/98.css` directly (26,848 bytes, zero `--*` declarations, zero `var()` references), which the page cannot do itself because the sheet is cross-origin. The scan of the same-origin CSSOM listed it as the only reference without a declaration: `css.undefinedVars: [{name: "--window-header", usedIn: ".shut-down-dialog .window-header"}]`.
 
 Proven in-page rather than assumed: a probe element with `background-color: var(--probe-never-defined)` computes to `rgba(0, 0, 0, 0)` while its `color` still applies, because an invalid-at-computed-value-time custom property leaves the declaration unset and the `color` declaration untouched. So the hovered row keeps the menu's silver (`--window-bg` #c0c0c0) and turns its text white: 1.82:1. The `desktop-1440-start-hover` state puts that row into the rule and reads it back: `hoverRow` resolves foreground `#ffffff` on background `#c0c0c0`, ratio 1.82, with the copied declaration still reading `background-color: var(--window-header) !important`. Its screenshot agrees pixel for pixel — across the row’s 120×24 label band (x 40–160, y 380–404, inside the rect x2 y373 w196 h34 that the report records) the background stays #c0c0c0 (2687 plain, 2698 hovered out of 2880 sampled pixels; the difference is glyph antialiasing) while the ink flips from 110 black pixels to 105 white ones, leaving none black. `.shut-down-dialog .window-header` (styles.css:699) references the same token but matches nothing — the dialog uses a 98.css `.title-bar` (index.html:581) — so a third consumer is dead code as well.
 
-The intended value is recorded in the codebase: `.window-header` (styles.css:225-226) is navy #000080, which would give 16.0:1 for white text.
+The intended value was recorded in the codebase: `.window-header` (then styles.css:225-226) was navy #000080 — the value now declared in `:root`, and the one the re-measurement reads back at 16.01:1 for white text.
 
-Fix (one line):
+Fix (one line, applied):
 
     :root {
         --windows-bg: #008080;
         --window-bg: #c0c0c0;
         --text-color: #000000;
-        --window-header: #000080;   /* .start-menu a:hover, .shut-down-option:hover, .shut-down-dialog .window-header */
+        --window-header: #000080;   /* .start-menu a:hover, .shut-down-option:hover */
         --start-menu-width: 200px;
     }
 
 ## P2. The Shut Down dialog ships a red debug outline
+
+**Fixed.** The `outline` declaration is deleted (was styles.css:695). The dialog now declares border, shadow, size and `max-height` only, and the report's `affordance.focusRule` is unchanged — still `a:focus-visible, button:focus-visible`, `#000080`, 3.35:1 — so keyboard focus never depended on the red ring.
 
 styles.css:695 sets `outline: 3px solid red` on `.shut-down-dialog`, inside the rule that also declares its border, shadow, size and `max-height`. A 300 px box with a 3 px red ring around it is visible the moment the Start menu's Shut Down option is used. The only other `outline` declarations in the stylesheet are `outline: none` at styles.css:516 and the focus ring at styles.css:1277.
 
@@ -122,17 +128,23 @@ only once the sources are integer multiples — before that it would turn blur i
 
 ## P9. Dead class vocabulary: the desktop icons have no hover state at all
 
+**Fixed, and so was the probe that found it.** `.icon:hover` and `.icon:focus-visible` now fill with `var(--window-header)` (styles.css:82-93); the hover half sits behind `@media (hover: hover)` so a tap on a touch screen cannot leave an icon stuck in its fill, and no new outline was added: the icons are `<a class="icon">` (index.html:34), so the global `a:focus-visible` ring already matches them and the fill is the only thing being added. Re-measured: `css.iconHover` is `true`, `css.hoverSelectors` reads `.icon:hover, .subject-btn:hover, .submit-btn:hover, .start-menu a:hover, .shut-down-option:hover`, `affordance.iconHoverRules` resolves to `[{selector: ".icon:hover", css: "background-color: var(--window-header);"}]`, and `rulesTotal` drops 203 → 197 after the dead rules were deleted. **Correction:** the original `affordance.iconHasHoverRule` probe was `!!document.querySelector('.folder-icon')` — an element-existence test, not a hover-rule test. It reached the right conclusion for the wrong reason and could never have detected a real `.icon:hover`; it now strips `:hover` from each selector and matches the remainder against the live icon, and agrees with `css.iconHover`.
+
 The stylesheet carries a second, unused set of names: `.window-header` (styles.css:225-241), `.subwindow-header` (260-268, 279-299) and `.folder-icon` / `.folder-icon:hover` / `.folder-icon img` (338-351). None of them appears in index.html — the live markup uses `.window`, `.title-bar` and `.icon` — so the icon hover rule targets a class that does not exist. The consequences are visible: the CSSOM scan finds five `:hover` rules in 203 same-origin rules and not one of them applies to `.icon`; the probe confirms `iconHasHoverRule === false` while `cursor` is `pointer`, and the computed `transition` is still the initial `all 0s ease 0s` because nothing ever changes to animate. The desktop's primary control shows a pointer but gives no feedback, and only keyboard users get the `:focus-visible` ring.
 
-Fix: retarget the rule that was meant to do this, using the Win98 selection idiom:
+Fix (applied): retarget the rule that was meant to do this. The dotted `outline` in the first draft was dropped on purpose — an outline on `.icon` would have hijacked the `focusRule` reading (it resolves to the global `a:focus-visible` ring, 3.35:1), and the audit would then have been measuring its own suggestion:
 
-    .icon:hover, .icon:focus-visible {
-        background-color: #000080;
-        outline: 1px dotted #ffffff;
-        outline-offset: -1px;
+    @media (hover: hover) {
+        .icon:hover {
+            background-color: var(--window-header);
+        }
     }
 
-and delete `.window-header` / `.subwindow-header` / `.folder-icon*`, keeping `#000080` as a token where it is still wanted.
+    .icon:focus-visible {
+        background-color: var(--window-header);
+    }
+
+The `@media` gate keeps a tap on a touch screen from leaving an icon in its hover fill. `.window-header` / `.subwindow-header` / `.folder-icon*` and the dead `.shut-down-dialog .window-header` are deleted, and `var(--window-header)` survives at four use sites: the two menu hover rules above plus these two.
 
 ## Two signals investigated and dismissed
 
@@ -148,6 +160,8 @@ Window geometry (x = an inner scrollbar is present): About 400×563 at 1440 and 
 Colour census (desktop-1440): 12 foreground colours, 6 backgrounds. #222222 ×137, #ffffff ×32, #000000 ×28, #6d2060 ×21, #0000ff ×19 (UA link blue), #800080 ×10, #ff2d92 ×7, #000080 ×3, #808080 ×3. Backgrounds: #c0c0c0 ×77, #ffffff ×13, #fff0f8 ×5, #000000 ×2.
 
 Start menu: 200 px wide, 18 items, rows 34 px, 12 px VT323, 24 px icons — 625 px tall at 390×844, 340 px (scrolling) at 844×390.
+
+Post-fix run (all 19 states, same harness, `css` block from `desktop-1440`): hover row 1.82 → **16.01** · `css.undefinedVars` `[--window-header]` → `[]` · `css.iconHover` `false` → `true` · `css.rulesTotal` 203 → 197 · `definedVars` 4 → 5. Nothing regressed: no horizontal scroll in any state, the lowest role contrast is still the white desktop label on teal at 4.77, and the one clipped window is unchanged — User-Ready Projects at 600×810, 983 px of content in 780 px.
 
 ## Limits of this audit
 

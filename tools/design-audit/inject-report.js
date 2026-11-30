@@ -276,10 +276,41 @@
     })();
 
     // ---- interaction affordances -------------------------------------------
+    // Does a :hover rule really reach this element?  Strip :hover from each
+    // selector of a comma list and match the remainder against the live node,
+    // so a rule for a class nothing carries (".folder-icon:hover") is not
+    // mistaken for feedback on ".icon".
+    function hoverRulesFor(el) {
+      var hits = [];
+      if (!el) return hits;
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var rules;
+        try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+        if (!rules) continue;
+        (function walk(list) {
+          for (var j = 0; j < list.length; j++) {
+            var rr = list[j];
+            if (typeof rr.selectorText === 'string' && rr.style && /:hover/.test(rr.selectorText)) {
+              rr.selectorText.split(',').forEach(function (sel) {
+                var base = sel.replace(/:hover/g, '').trim(), m = false;
+                if (!base) return;
+                try { m = el.matches(base); } catch (e) { m = false; }
+                if (m) hits.push({ selector: sel.trim(), css: rr.style.cssText });
+              });
+            }
+            if (rr.cssRules) walk(rr.cssRules);
+          }
+        })(rules);
+      }
+      return hits;
+    }
+
     r.affordance = (function () {
       var icon = document.querySelector('.desktop .icon');
+      var hoverHits = hoverRulesFor(icon);
       var out = {
-        iconHasHoverRule: !!document.querySelector('.folder-icon'),
+        iconHasHoverRule: hoverHits.length > 0,
+        iconHoverRules: hoverHits,
         iconTransition: icon ? getComputedStyle(icon).transition : null,
         iconCursor: icon ? getComputedStyle(icon).cursor : null,
         iconFocusOutline: icon ? getComputedStyle(icon).outlineStyle : null,

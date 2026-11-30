@@ -9,6 +9,7 @@
     --windows-bg: #008080;
     --window-bg: #c0c0c0;
     --text-color: #000000;
+    --window-header: #000080;   /* start-menu and Shut Down hover fill */
     --start-menu-width: 200px;
 }
 
@@ -76,6 +77,19 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     word-wrap: break-word;
     max-width: 100%;
     line-height: 1.2;
+}
+
+/* desktop selection state: the Win98 idiom the icons were missing. The hover
+   half is gated so a tap on a touch screen cannot leave an icon stuck in its
+   hover fill; the focus half reuses the site's existing focus ring. */
+@media (hover: hover) {
+    .icon:hover {
+        background-color: var(--window-header);
+    }
+}
+
+.icon:focus-visible {
+    background-color: var(--window-header);
 }
 
 .button {
@@ -222,24 +236,6 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     min-height: 150px;
   } 
   
-  .window-header {
-    background-color: #000080;
-    color: white;
-    padding: 5px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: move;
-    -webkit-user-select: none;
-    position: sticky;
-    top: 0;
-    right: 0;
-    left: 0;
-    min-width: 100%;
-    box-sizing: border-box;
-
-  }
-
   .window.dragging {
     max-width: 90vw !important;
     max-height: 80vh !important;
@@ -257,16 +253,6 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     z-index: 1100;
 }
 
-.subwindow-header {
-    background-color: #000080;
-    color: white;
-    font-family: 'VT323', monospace;
-    padding: 5px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
 .subwindow-content {
     background-color: white;
     border: 1px inset #808080;
@@ -276,27 +262,6 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     overflow-y: auto;
 }
 
-.subwindow-header button.close-btn {
-    background-color: silver;
-    color: black;
-    box-shadow: inset -1px -1px #0a0a0a,
-                inset 1px 1px #fff,
-                inset -2px -2px grey,
-                inset 2px 2px #dfdfdf;
-    min-width: 16px;
-    min-height: 14px;
-    font-size: 9px;
-    padding: 0;
-    margin-left: 2px;
-}
-
-.subwindow-header button.close-btn:active {
-    box-shadow: inset -1px -1px #ffffff,
-                inset 1px 1px #0a0a0a,
-                inset -2px -2px #dfdfdf,
-                inset 2px 2px #808080;
-    padding: 1px 0 0 1px;
-}
 /* about window styles */
 .about-window {
     min-width: 500px;
@@ -333,21 +298,6 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     grid-template-columns: repeat(3, 1fr); /* Changed from auto-fit to fixed 3 columns */
     gap: 15px;
     padding: 15px;
-}
-
-.folder-icon {
-    min-height: min-content; /* Ensures content is fully visible */
-    height: auto;
-}
-
-.folder-icon:hover {
-    background-color: #e8e8e8;
-}
-
-.folder-icon img {
-    width: 32px;
-    height: 32px;
-    margin-bottom: 8px;
 }
 
 .icon-label {
@@ -692,17 +642,7 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     display: none;
     max-height: 80vh;
     overflow-y: auto;
-    outline: 3px solid red;
     min-height: 200px;
-}
-
-.shut-down-dialog .window-header {
-    background-color: var(--window-header);
-    color: white;
-    padding: 5px 10px;
-    font-weight: bold;
-    position: sticky;
-    top: 0;
 }
 
 .shut-down-dialog .window-content {

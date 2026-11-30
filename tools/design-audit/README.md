@@ -9,7 +9,7 @@ Run from anywhere; paths are resolved relative to the repo. Env overrides: `CHRO
 
 What each mode gives you:
 
-- **measure (default)** — for every viewport and open-window state: viewport/env facts, base typography and colour, per-role contrast ratios, the CSSOM scan (rule count, `:hover` selectors, defined and undefined custom properties), type-scale census, colour census, icon raster sizes, window geometry and content clipping, title-bar control sizes, mobile hit targets under 44 px, contact-form field inventory, font metrics (`document.fonts` + canvas `actualBoundingBox*`), and heading/alt-text counts. One JSON object per state.
+- **measure (default)** — for every viewport and open-window state: viewport/env facts, base typography and colour, per-role contrast ratios, the CSSOM scan (rule count, `:hover` selectors, `iconHover`, defined and undefined custom properties), an affordance probe (which `:hover` rules actually match a desktop icon — `iconHoverRules` — plus that icon's cursor and computed transition), type-scale census, colour census, icon raster sizes, window geometry and content clipping, title-bar control sizes, mobile hit targets under 44 px, contact-form field inventory, font metrics (`document.fonts` + canvas `actualBoundingBox*`), and heading/alt-text counts. One JSON object per state.
 - **--shots** — PNGs only (12 states), with the report harness left out so no `<pre>` payload appears in the image. Phone and landscape states render inside a same-origin iframe at device DPR 2, because desktop Chrome will not open a window narrower than ~500 px; desktop states are captured directly at their exact size.
 
 Notes:
