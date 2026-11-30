@@ -21,6 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // window management
     function handleWindowClick(e) {
+        // A [data-window] control opens and raises its own target. Letting the same
+        // click bubble on would re-raise the window that contains the control, which
+        // stacks it back above the window it just opened (Projects chooser covering
+        // Installable Projects, for example).
+        if (e.target.closest('[data-window]')) return;
         const window = e.target.closest('.window');
         if (window) {
             window.style.zIndex = getHighestZIndex() + 1;
