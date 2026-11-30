@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# design-audit scratch pages (older versions wrote these into the repo root,
+# where a preview server would treat each write as a change and reload)
+_audit*.html

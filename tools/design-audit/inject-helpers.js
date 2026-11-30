@@ -121,6 +121,23 @@ window.__AUDIT__ = (function () {
     return el;
   }
 
+  /* Switch a role="tab" bar to the panel named in the hash, so tab content is
+     measured instead of assumed. Clicks the site's own <a href="#panel">, which
+     is what scripts.js listens on. Hash form: "tab=languages". */
+  function selectTab(hash) {
+    var m = (hash || '').match(/tab=([\w-]+)/);
+    if (!m) return null;
+    var want = m[1].toLowerCase();
+    var tabs = document.querySelectorAll('[role="tab"] a[href]');
+    for (var i = 0; i < tabs.length; i++) {
+      var href = tabs[i].getAttribute('href') || '';
+      if (href.slice(1).toLowerCase() !== want) continue;
+      tabs[i].click();
+      return href.slice(1);
+    }
+    return null;
+  }
+
   /* Reproduce :hover for a visual probe. Desktop Chrome cannot be handed a
      pointer position over CSS :hover, so this copies the declarations of the
      site's own ":hover" rules that match the target onto the element as inline
@@ -167,15 +184,16 @@ window.__AUDIT__ = (function () {
      screenshot shows the same state the report measures. */
   function applyHash() {
     var hash = location.hash || '';
-    window.__AUDIT_STATE__ = { open: null, hover: syntheticHover(hash) };
+    window.__AUDIT_STATE__ = { open: null, tab: null, hover: syntheticHover(hash) };
     var opened = openState(hash);
     window.__AUDIT_STATE__.open = opened ? (opened.getAttribute('data-window') || 'start') : null;
+    window.__AUDIT_STATE__.tab = selectTab(hash);
     return window.__AUDIT_STATE__;
   }
 
   return { pair: pair, rect: rect, text: text, cssScan: cssScan, contrast: contrast,
            hex: hex, parse: parse, bgInfo: bgInfo, openState: openState,
-           syntheticHover: syntheticHover, applyHash: applyHash };
+           selectTab: selectTab, syntheticHover: syntheticHover, applyHash: applyHash };
 })();
 
 /* State first (click the site's own control), then measure. 120 ms lets the
