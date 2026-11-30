@@ -33,6 +33,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // [data-window] controls open Desktop windows. Delegated instead of bound per
+    // element, and registered before the rest of the setup below, so a click still
+    // opens its window even if a later setup step throws on someone's browser.
+    document.addEventListener('click', (e) => {
+        const control = e.target.closest('[data-window]');
+        if (!control) return;
+        e.preventDefault();
+        const windowId = control.getAttribute('data-window');
+        if (!windowId) return;
+        openWindow(windowId);
+        if (startMenu) startMenu.style.display = 'none';
+    });
+
     function handleCloseButton(e) {
         const closeButton = e.target.closest('.close-btn, .close-subwindow');
         if (!closeButton) return;
@@ -540,18 +553,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.addEventListener('visibilitychange', syncClock);
     syncClock();
-
-    // window opening from icons and start menu
-    document.querySelectorAll('[data-window]').forEach(item => {
-        item.addEventListener('click', (e) => {
-            e.preventDefault();
-            const windowId = item.getAttribute('data-window');
-            if (windowId) {
-                openWindow(windowId);
-                startMenu.style.display = 'none';
-            }
-        });
-    });
 
     // setup subwindow listeners
     setupSubWindowListeners();
