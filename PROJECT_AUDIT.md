@@ -11,6 +11,7 @@ Installable/source projects verified through public repository READMEs:
 - https://github.com/0xSamantha/dino-gesture-game#readme — local Python runner, credited MediaPipe gesture foundation, nine-class classifier; no personal model-training claim made.
 - https://github.com/0xSamantha/digital-midi#readme — Python/Qt instrument with MediaPipe/OpenCV tracking and MIDI/audio outputs.
 - https://github.com/0xSamantha/gc-digital-instrument#readme — AIR, custom mappings/synthesis using MediaPipe hand landmarks and OpenCV.
+- https://github.com/0xSamantha/doc-scanner#readme — Paperboy, browser-only document scanner using OpenCV.js/WASM. Static files served locally, no build step and no dependency install; README states no OCR, so the card claims an image export only.
 
 Previous About-only project names (LP Burn Tracker, NFT/Coin Home Page, Bitcoin Price Predictor, Disneyland Trip Checklist) had no launch/setup destinations in this checkout. They were replaced with verified examples rather than invented links or browser-ready claims. No source folders were moved. The local app.py is incomplete without model/utils files, so links point to maintained repositories instead.
 
