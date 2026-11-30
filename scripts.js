@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target.closest('[data-window]')) return;
         const window = e.target.closest('.window');
         if (window) {
-            window.style.zIndex = getHighestZIndex() + 1;
+            window.style.zIndex = nextZIndex();
             setActiveButton(window);
         }
     }
@@ -83,10 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
         initialLeft = currentWindow.offsetLeft;
         initialTop = currentWindow.offsetTop;
         // Read geometry once per gesture, before the frame's style writes.
+        // Keep the taskbar clear: a window parked at the bottom of the viewport used to
+        // sit on top of the Start button, the dock and the clock.
+        const taskbarHeight = document.querySelector('.taskbar')?.offsetHeight || 0;
         dragMaxX = Math.max(0, viewportWidth - currentWindow.offsetWidth);
-        dragMaxY = Math.max(0, document.documentElement.clientHeight - currentWindow.offsetHeight);
+        dragMaxY = Math.max(0, document.documentElement.clientHeight - currentWindow.offsetHeight - taskbarHeight);
         
-        currentWindow.style.zIndex = getHighestZIndex() + 1;
+        currentWindow.style.zIndex = nextZIndex();
         document.body.style.cursor = 'move';
     }
     
@@ -148,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 frame.removeAttribute('data-src'); // Retain the game and progress on reopen.
             }
             gameWindow.style.display = 'block';
-            gameWindow.style.zIndex = getHighestZIndex() + 1;
+            gameWindow.style.zIndex = nextZIndex();
             
             if (document.documentElement.clientWidth <= 768) {
                 gameWindow.style.position = 'fixed';
@@ -182,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loadFriendsterContent(ieWindow);
         }
         ieWindow.style.display = 'block';
-        ieWindow.style.zIndex = getHighestZIndex() + 1;
+        ieWindow.style.zIndex = nextZIndex();
         ensureTaskbarButton(ieWindow);
         setActiveButton(ieWindow);
     }
@@ -200,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window) {
             if (getComputedStyle(window).display !== 'none') { focusWindow(window); return; }
             window.style.display = 'block';
-            window.style.zIndex = getHighestZIndex() + 1;
+            window.style.zIndex = nextZIndex();
             
             if (document.documentElement.clientWidth <= 768) {
                 window.style.position = 'fixed';
@@ -341,6 +344,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // utility functions
+    // Windows stack below the taskbar (z 1000) and start menu (z 999) bands so the
+    // footer can never be painted over. Z-index climbs by one per focus, so renumber
+    // the open windows from their current order once the ladder reaches the ceiling,
+    // instead of letting it grow without bound until a window jumps the footer.
+    const WINDOW_Z_CEILING = 900;
+    function nextZIndex() {
+        let highest = getHighestZIndex();
+        if (highest >= WINDOW_Z_CEILING) {
+            const ordered = Array.from(document.querySelectorAll('.window'))
+                .map(el => ({el, z: parseFloat(window.getComputedStyle(el).zIndex) || 0}))
+                .sort((a, b) => a.z - b.z);
+            ordered.forEach((entry, i) => { entry.el.style.zIndex = String(i + 1); });
+            highest = ordered.length;
+        }
+        return highest + 1;
+    }
+
     function getHighestZIndex() {
         return Math.max(
             ...Array.from(document.querySelectorAll('.window'))
@@ -394,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function focusWindow(win) {
         win.style.display = win.classList.contains('maximized') ? 'flex' : 'block';
-        win.style.zIndex = getHighestZIndex() + 1;
+        win.style.zIndex = nextZIndex();
         setActiveButton(win);
     }
 
@@ -439,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
             win.classList.add('maximized');
             win.style.display = 'flex';
         }
-        win.style.zIndex = getHighestZIndex() + 1;
+        win.style.zIndex = nextZIndex();
         setActiveButton(win);
     }
 
@@ -470,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const subwindow = document.getElementById(`${subwindowId}-subwindow`);
                 if (subwindow) {
                     subwindow.style.display = 'block';
-                    subwindow.style.zIndex = getHighestZIndex() + 1;
+                    subwindow.style.zIndex = nextZIndex();
                 }
             });
         });

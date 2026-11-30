@@ -486,6 +486,9 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     left: 0;
     right: 0;
     height: 40px;
+    /* Above the start menu (999) and every window (capped below 900) so the footer
+       is never painted over by a window dragged or raised into its space. */
+    z-index: 1000;
 }
 
 .start-button {

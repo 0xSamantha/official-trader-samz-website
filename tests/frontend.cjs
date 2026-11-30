@@ -103,6 +103,23 @@ test('a [data-window] control added after setup still opens its window', async (
     } finally { w.close(); }
 });
 
+test('window stacking never climbs into the footer band', async () => {
+    // The taskbar is z 1000 and the start menu z 999. Focus used to add one forever,
+    // so a long session eventually painted a window over the start menu.
+    const f = await fixture();
+    const {d, w} = f;
+    try {
+        f.click('.desktop [data-window="about"]');
+        d.getElementById('aboutWindow').style.zIndex = '1200';
+        f.click('.desktop [data-window="projects"]');
+        const projects = d.getElementById('projectsWindow');
+        assert.equal(projects.style.display, 'block');
+        assert.ok(Number(projects.style.zIndex) < 999, `projects z ${projects.style.zIndex}`);
+        const all = [...d.querySelectorAll('.window')].map(el => Number(el.style.zIndex) || 0);
+        assert.ok(Math.max(...all) < 999, `highest window z ${Math.max(...all)}`);
+    } finally { w.close(); }
+});
+
 test('About listeners stay constant across reopen; minute clock stops when hidden', async () => {
     const f = await fixture();
     try {
