@@ -82,6 +82,27 @@ for (const width of [1280, 390]) test(`window lifecycle and navigation at ${widt
     } finally { dom.window.close(); }
 });
 
+test('a [data-window] control added after setup still opens its window', async () => {
+    // The open handler is delegated on document, so controls created later (and any
+    // control left unbound by a setup failure) still work instead of doing nothing.
+    const f = await fixture();
+    const {d, w, errors} = f;
+    try {
+        const late = d.createElement('a');
+        late.href = '#';
+        late.setAttribute('data-window', 'projects');
+        d.querySelector('.desktop').appendChild(late);
+        let prevented = null;
+        // Registered after the site's own document listener, so it observes the
+        // default action after the site has had its say.
+        d.addEventListener('click', e => { prevented = e.defaultPrevented; });
+        late.click();
+        assert.equal(d.getElementById('projectsWindow').style.display, 'block');
+        assert.equal(prevented, true);
+        assert.deepEqual(errors, []);
+    } finally { w.close(); }
+});
+
 test('About listeners stay constant across reopen; minute clock stops when hidden', async () => {
     const f = await fixture();
     try {
