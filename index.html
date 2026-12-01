@@ -87,8 +87,8 @@
             <span>Referral/Other Links</span>
         </a>
         <a href="#" class="icon" data-window="crypto">
-            <img src="icons/chart.png" alt="Crypto Prices">
-            <span>Crypto</span>
+            <img src="icons/chart.png" alt="Markets">
+            <span>Markets</span>
         </a>
         <a href="#" class="icon" data-window="game">
             <img src="icons/videogames.png" alt="Dragon Slayer">
@@ -476,7 +476,7 @@
     <div id="cryptoWindow" class="window">
         <div class="title-bar">
             <div class="title-bar-text">
-                Crypto Prices
+                Markets
             </div>
             <div class="title-bar-controls">
                 <button class="min-btn" type="button" aria-label="Minimize"></button>
@@ -485,9 +485,20 @@
             </div>
         </div>
         <div class="window-content">
-            <button class="refresh-btn">Refresh Prices</button>
-            <div id="cryptoPrices">
-                Loading prices...
+            <menu role="tablist" class="market-tabs">
+                <li role="tab" aria-selected="true" aria-controls="cryptoPanel"><a href="#cryptoPanel" class="active">Crypto</a></li>
+                <li role="tab" aria-selected="false" aria-controls="stocksPanel"><a href="#stocksPanel">Stocks</a></li>
+            </menu>
+            <div class="market-toolbar">
+                <button class="refresh-btn" type="button">Refresh Prices</button>
+                <span id="marketStatus" class="market-status" role="status" aria-live="polite"></span>
+            </div>
+            <div id="cryptoPanel" role="tabpanel" aria-label="Top five cryptocurrencies by market cap">
+                <div id="cryptoPrices" class="quote-list">Loading prices...</div>
+            </div>
+            <div id="stocksPanel" role="tabpanel" aria-label="Top five US stocks by market cap" hidden>
+                <div id="stockPrices" class="quote-list">Loading prices...</div>
+                <p class="market-note market-note-stocks">Delayed via TradingView. Paste a free Twelve Data key into STOCK_API_KEY in scripts.js for the documented feed.</p>
             </div>
         </div>
     </div>
@@ -584,7 +595,8 @@
         <div id="clock" class="taskbar-clock"></div>
     </div>
 
-    <div id="startMenu" class="start-menu"><a href="#" data-window="hi"><img src="icons/mail-sent.png" alt=""><span>Say Hi!</span></a><a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener"><img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span></a>
+    <div id="startMenu" class="start-menu">
+        <div class="start-menu-columns"><a href="#" data-window="hi"><img src="icons/mail-sent.png" alt=""><span>Say Hi!</span></a><a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener"><img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span></a>
         <a href="https://0xsamantha.github.io/sam-study-room/" target="_blank" rel="noopener"><img src="icons/study-room.svg" alt=""><span>Study Room</span></a>
         <a href="https://0xsamantha.github.io/tradersamz-fish-finder/" target="_blank" rel="noopener"><img src="icons/fish-finder.svg" alt=""><span>Fish Finder</span></a>
         <a href="#" data-window="about"><img src="icons/mycomputer.png" alt="About Me"><span>About Me</span></a>
@@ -603,10 +615,11 @@
         -->
         <a href="#" data-window="services"><img src="icons/services.png" alt="Services"><span>Services</span></a>
         <a href="#" data-window="referrals"><img src="icons/globe.png" alt="Referral Links"><span>Referral/Other Links</span></a>
-        <a href="#" data-window="crypto"><img src="icons/chart.png" alt="Crypto Prices"><span>Crypto</span></a>
+        <a href="#" data-window="crypto"><img src="icons/chart.png" alt="Markets"><span>Markets</span></a>
         <a href="#" data-window="game"><img src="icons/videogames.png" alt="Dragon Slayer"><span>Dragon Slayer</span></a>
         <!--<a href="#" data-window="aiCamera"><img src="icons/camera.png" alt="AI Camera"><span>AI Camera</span></a>-->
         <a href="#" data-window="contact"><img src="icons/contact.png" alt="Contact"><span>Contact</span></a>
+        </div>
         <div class="start-menu-footer">
             <a href="#" class="shut-down-option"><img src="icons/shutdown.png" alt="Shut Down"><span>Shut Down</span></a>
         </div>

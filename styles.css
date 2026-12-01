@@ -561,7 +561,8 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     bottom: 40px;
     left: 0;
     font-family: 'VT323', monospace;
-    width: var(--start-menu-width);
+    /* Two shortcut columns, so a longer list gets shorter rather than taller. */
+    width: calc(var(--start-menu-width) * 2);
     background-color: var(--window-bg);
     border: 2px outset #ffffff;
     border-bottom: none;
@@ -569,6 +570,26 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
     display: none;
     flex-direction: column;
     z-index: 999;
+}
+
+/* Shortcuts are laid out in a two-column grid that scrolls on its own; the
+   Shut Down row stays outside it so it keeps spanning the whole menu. */
+.start-menu-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-content: start;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.start-menu-columns > a {
+    min-width: 0;
+}
+
+.start-menu-columns > a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .start-menu a {
@@ -930,29 +951,101 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
 
 
   #cryptoWindow {
-    width: 350px;
+    width: 420px;
     height: auto;
     min-height: 300px;
 }
 
-#cryptoPrices {
-    padding: 15px;
+#cryptoWindow .window-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.market-tabs {
+    margin: 10px 10px 0;
+}
+
+/* 98.css draws the tabs; the active link gets weight so the current list is obvious. */
+.market-tabs a.active {
+    font-weight: bold;
+}
+
+.market-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 10px;
+}
+
+.market-status {
+    font: 400 15px 'VT323', monospace;
+    color: #404040;
+}
+
+.market-note {
+    margin: 8px 10px 14px;
+    font: 400 15px 'VT323', monospace;
+    color: #404040;
+}
+
+.market-note-stocks {
+    margin: 4px 10px 12px;
+    font-size: 14px;
+}
+
+.quote-list {
+    padding: 10px 15px 0;
     font-family: 'VT323', monospace;
 }
 
-.crypto-item {
-    border: 2px inset #fff;
-    padding: 12px;
-    margin-bottom: 12px;
+/* One row per symbol: ticker and name on the left, price and move on the right. */
+.quote-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
     background: white;
+    border: 2px inset #fff;
     font-size: 16px;
-    line-height: 1.4;
+    line-height: 1.3;
 }
 
-.crypto-item strong {
+.quote-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.quote-head strong {
     font-size: 18px;
-    display: block;
-    margin-bottom: 4px;
+}
+
+.quote-name {
+    font-size: 14px;
+    color: #404040;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.quote-value {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.quote-price {
+    font-size: 18px;
+}
+
+.quote-list p {
+    margin-bottom: 10px;
 }
 
 .price-up {
@@ -1030,19 +1123,25 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
         overflow-y: auto !important;
     }
 
-    .crypto-item {
-        padding: 10px;
-        margin-bottom: 8px;
+    .quote-row {
+        padding: 8px;
+        margin-bottom: 6px;
         font-size: 14px;
     }
 
-    .crypto-item strong {
+    .quote-head strong,
+    .quote-price {
         font-size: 16px;
     }
 
-    .refresh-btn {
-        width: calc(100% - 20px); 
-        margin: 10px;
+    .quote-name {
+        font-size: 12px;
+    }
+
+    .market-toolbar .refresh-btn {
+        width: auto;
+        flex: 1 1 auto;
+        margin: 10px 0;
         text-align: center;
     }
 
@@ -1216,7 +1315,9 @@ body, .taskbar, .start-button, .window, .title-bar, .menu-bar, .dock {
 .hi-total { font: 400 52px 'VT323', monospace; margin: 16px 0; }
 #hiWindow { width: 360px; }
 #hiStatus { margin-top: 14px; }
-.start-menu { max-height: calc(100dvh - 50px); overflow-y: auto; }
+/* The shortcut grid scrolls inside the menu, so Shut Down stays pinned at the
+   bottom of the frame instead of scrolling away with the list. */
+.start-menu { max-height: calc(100dvh - 50px); overflow: hidden; }
 a:focus-visible, button:focus-visible { outline: 2px dotted #000080; outline-offset: 3px; }
 @media (max-width: 768px) {
     .desktop { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); align-content: start; height: calc(100dvh - 70px); padding: 8px; gap: 12px; }
@@ -1224,6 +1325,8 @@ a:focus-visible, button:focus-visible { outline: 2px dotted #000080; outline-off
     body > .window { min-width: 0 !important; max-width: calc(100vw - 16px) !important; max-height: calc(100dvh - 70px) !important; }
     body > .window .window-content { max-height: calc(100dvh - 120px) !important; overflow-y: auto; }
     .project-folders { grid-template-columns: 1fr; }
+    /* Two columns still fit a phone, but never wider than the screen. */
+    .start-menu { width: min(100vw, calc(var(--start-menu-width) * 2)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 

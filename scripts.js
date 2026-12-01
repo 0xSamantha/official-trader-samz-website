@@ -250,7 +250,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.renderLastUpdated = renderLastUpdated;
     function renderLastUpdated(contentDiv) {
         if (!contentDiv) return;
-        const page = contentDiv.querySelector('#favoritesPage');
+        // The visible page is a clone of #favoritesPage, so that id exists twice in the
+        // document; select the timestamp's own attribute instead of the shared id.
+        const page = contentDiv.querySelector('[data-updated]');
         const target = contentDiv.querySelector('.last-updated-time');
         if (!page || !target) return;
 
@@ -587,130 +589,335 @@ document.addEventListener('DOMContentLoaded', () => {
     setupSystemTabs();
 });
 
-let cryptoRequest;
-async function fetchCryptoPrices() {
-    if (cryptoRequest) return cryptoRequest;
-    cryptoRequest = loadCryptoPrices();
-    try { return await cryptoRequest; }
-    finally { cryptoRequest = null; }
+// market data: crypto from CoinGecko, stocks from TradingView's keyless scanner.
+// TODO(markets): paste a free Twelve Data key below to move the Stocks tab from the
+// unofficial scanner to Twelve Data's documented quote endpoint (800 credits a day,
+// all five symbols in one request): https://twelvedata.com/pricing
+const STOCK_API_KEY = '';
+const SCANNER_URL = 'https://scanner.tradingview.com/america/scan';
+const MARKET_COOLDOWN_MS = 10000;
+const MARKET_TIMEOUT_MS = 5000;
+const CRYPTO_CANDIDATE_COUNT = 12; // over-fetch so stablecoins can be dropped
+const STABLE_COINS = ['usdt', 'usdc', 'usde', 'usds', 'dai', 'fdusd', 'tusd', 'busd', 'usdd', 'pyusd'];
+const STOCK_SYMBOLS = ['NVDA', 'MSFT', 'AAPL', 'AMZN', 'GOOGL'];
+const STOCK_NAMES = {NVDA: 'NVIDIA', MSFT: 'Microsoft', AAPL: 'Apple', AMZN: 'Amazon', GOOGL: 'Alphabet'};
+
+function marketStatus(text) {
+    const status = document.getElementById('marketStatus');
+    if (status) status.textContent = text;
 }
 
-async function loadCryptoPrices() {
+// Milliseconds left on a list's cooldown. Refresh reports this wait itself, so a click
+// the cooldown is about to refuse never flashes "Refreshing..." first.
+function marketCooldownRemaining(cooldownKey) {
+    const lastFetch = Number(localStorage.getItem(cooldownKey)) || 0;
+    return lastFetch ? Math.max(0, MARKET_COOLDOWN_MS - (Date.now() - lastFetch)) : 0;
+}
+
+// Small prices need more decimals than large ones, or they all read "$0.00".
+function formatUsd(value) {
+    const size = Math.abs(value);
+    const digits = size >= 1000 ? 0 : size >= 1 ? 2 : size >= 0.01 ? 4 : 6;
+    return '$' + value.toLocaleString('en-US', {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+    });
+}
+
+function showMarketMessage(list, text) {
+    if (!list) return;
+    list.textContent = '';
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    list.appendChild(paragraph);
+}
+
+function quoteRow(quote, suffix) {
+    const row = document.createElement('div');
+    row.className = 'quote-row';
+
+    const head = document.createElement('div');
+    head.className = 'quote-head';
+    const ticker = document.createElement('strong');
+    ticker.textContent = quote.symbol;
+    const name = document.createElement('span');
+    name.className = 'quote-name';
+    name.textContent = quote.name;
+    head.append(ticker, name);
+
+    const value = document.createElement('div');
+    value.className = 'quote-value';
+    const price = document.createElement('span');
+    price.className = 'quote-price';
+    price.textContent = formatUsd(quote.price);
+    const change = document.createElement('span');
+    change.className = quote.change >= 0 ? 'price-up' : 'price-down';
+    change.textContent = `${quote.change >= 0 ? '+' : ''}${quote.change.toFixed(2)}%${suffix}`;
+    value.append(price, change);
+
+    row.append(head, value);
+    return row;
+}
+
+function renderQuotes(list, quotes, suffix) {
+    if (!list) return;
+    list.textContent = '';
+    if (!quotes.length) {
+        showMarketMessage(list, 'No quotes came back just now. Try refreshing in a few seconds.');
+        return;
+    }
+    quotes.forEach(quote => list.appendChild(quoteRow(quote, suffix)));
+}
+
+
+// One pending request per list, the ten-second cooldown, and a five-second abort that
+// is cleared on success and on failure.
+async function runMarketLoad(listId, cooldownKey, load, render) {
+    const list = document.getElementById(listId);
+    if (!list) return;
+
     let timeoutId;
+    const wait = Math.ceil(marketCooldownRemaining(cooldownKey) / 1000);
+    if (wait > 0) {
+        // A refused request leaves prices and the status line alone; only say something
+        // when there is nothing on screen to look at.
+        if (!list.querySelector('.quote-row')) showMarketMessage(list, `Please wait ${wait}s before refreshing again.`);
+        return;
+    }
+
     try {
-        // Add rate limiting
-        const lastFetch = localStorage.getItem('lastFetchTime');
-        const now = Date.now();
-        if (lastFetch && now - parseInt(lastFetch) < 10000) { // 10 second cooldown
-            throw new Error('Please wait a few seconds before refreshing again');
-        }
-        
-        // Sanitize the DOM element first
-        const pricesDiv = document.getElementById('cryptoPrices');
-        if (!pricesDiv) return;
-        pricesDiv.textContent = ''; // Safer than innerHTML when clearing
-        
-        // Add API call timeout
+        if (!list.querySelector('.quote-row')) list.textContent = 'Loading prices...';
         const controller = new AbortController();
-        timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
-        
-        const response = await fetch(
-            'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,master-of-glasses&vs_currencies=usd&include_24hr_change=true', 
-            { signal: controller.signal }
-        );
+        timeoutId = setTimeout(() => controller.abort(), MARKET_TIMEOUT_MS);
+        const quotes = await load(controller.signal);
         clearTimeout(timeoutId);
-        
-        if (!response.ok) {
-            throw new Error('API request failed');
-        }
-        
-        const data = await response.json();
-        localStorage.setItem('lastFetchTime', now.toString());
-        
-        // Validate data structure before using
-        if (!data || typeof data !== 'object') {
-            throw new Error('Invalid data received');
-        }
-        
-        const coinNames = {
-            'bitcoin': 'Bitcoin (BTC)',
-            'ethereum': 'Ethereum (ETH)',
-            'solana': 'Solana (SOL)',
-            'master-of-glasses': 'MOG'
-        };
-        
-        // Create elements safely
-        Object.entries(data).forEach(([coinId, info]) => {
-            if (!info || typeof info.usd !== 'number' || typeof info.usd_24h_change !== 'number') {
-                return; // Skip invalid data
-            }
-            
-            const coinDiv = document.createElement('div');
-            coinDiv.className = 'crypto-item';
-            
-            const nameStrong = document.createElement('strong');
-            nameStrong.textContent = coinNames[coinId] || coinId;
-            
-            const priceText = document.createTextNode(
-                `\n$${info.usd.toLocaleString(undefined, {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                })}\n`
-            );
-            
-            const changeSpan = document.createElement('span');
-            changeSpan.className = info.usd_24h_change >= 0 ? 'price-up' : 'price-down';
-            changeSpan.textContent = `${info.usd_24h_change.toFixed(2)}% (24h)`;
-            
-            coinDiv.appendChild(nameStrong);
-            coinDiv.appendChild(priceText);
-            coinDiv.appendChild(changeSpan);
-            pricesDiv.appendChild(coinDiv);
-        });
-        
+        localStorage.setItem(cooldownKey, String(Date.now()));
+        render(quotes);
     } catch (error) {
-        const pricesDiv = document.getElementById('cryptoPrices');
-        if (pricesDiv) {
-            pricesDiv.textContent = error.message || 'Error loading prices. Please try again.';
-        }
-        console.error('Crypto price fetch error:', error);
+        clearTimeout(timeoutId);
+        const message = error && error.name === 'AbortError'
+            ? 'The price request timed out. Please try again.'
+            : (error && error.message) || 'Error loading prices. Please try again.';
+        showMarketMessage(list, message);
+        console.error('Price fetch error:', error);
     } finally {
         clearTimeout(timeoutId);
     }
 }
 
-// Add error boundary to refresh function
+let cryptoRequest;
+function fetchCryptoPrices() {
+    if (cryptoRequest) return cryptoRequest;
+    cryptoRequest = runMarketLoad('cryptoPrices', 'lastFetchTime:crypto', loadCryptoQuotes, quotes => {
+        renderQuotes(document.getElementById('cryptoPrices'), quotes, ' 24h');
+        marketStatus('CoinGecko · updated just now');
+    });
+    return cryptoRequest.finally(() => { cryptoRequest = null; });
+}
+
+async function loadCryptoQuotes(signal) {
+    const response = await fetch(
+        `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${CRYPTO_CANDIDATE_COUNT}&page=1&price_change_percentage=24h`,
+        { signal }
+    );
+    if (!response.ok) throw new Error('CoinGecko request failed');
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Unexpected CoinGecko response');
+    return data
+        .filter(coin => coin && typeof coin.current_price === 'number'
+            && !STABLE_COINS.includes(String(coin.symbol || '').toLowerCase()))
+        .slice(0, 5)
+        .map(coin => ({
+            symbol: String(coin.symbol || '').toUpperCase(),
+            name: coin.name || '',
+            price: coin.current_price,
+            change: Number(coin.price_change_percentage_24h) || 0
+        }));
+}
+
+let stockRequest;
+function fetchStockPrices() {
+    if (stockRequest) return stockRequest;
+    const list = document.getElementById('stockPrices');
+    // window.STOCK_API_KEY lets the test suite try the keyed path without a key.
+    const key = window.STOCK_API_KEY || STOCK_API_KEY;
+    stockRequest = runMarketLoad('stockPrices', 'lastFetchTime:stocks',
+        signal => key ? loadStockQuotes(key, signal) : loadDelayedStockQuotes(signal),
+        quotes => {
+            renderQuotes(list, quotes, ' today');
+            marketStatus(key ? 'Twelve Data · updated just now' : 'TradingView · delayed');
+        });
+    return stockRequest.finally(() => { stockRequest = null; });
+}
+
+// The keyless scanner keeps the tab useful before any key exists; the note under the
+// list and the TODO beside STOCK_API_KEY track the swap to a documented feed.
+async function loadDelayedStockQuotes(signal) {
+    const response = await fetch(SCANNER_URL, {
+        method: 'POST',
+        // A text/plain body keeps this a CORS "simple" request: the scanner's preflight
+        // allows only Referer and Accept, but it parses the JSON body either way.
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body: JSON.stringify({
+            symbols: {tickers: STOCK_SYMBOLS.map(symbol => `NASDAQ:${symbol}`), query: {types: []}},
+            columns: ['close', 'change']
+        }),
+        signal
+    });
+    if (!response.ok) throw new Error('TradingView request failed');
+    return parseScannerQuotes(await response.json());
+}
+
+// Rows arrive as {s: 'NASDAQ:NVDA', d: [price, percentChange]} in no guaranteed order.
+function parseScannerQuotes(data) {
+    const rows = data && Array.isArray(data.data) ? data.data : [];
+    const quotes = rows.map(row => {
+        const values = Array.isArray(row && row.d) ? row.d : [];
+        const price = values[0];
+        if (typeof price !== 'number' || !Number.isFinite(price)) return null;
+        const symbol = String((row && row.s) || '').split(':').pop().toUpperCase();
+        return {
+            symbol,
+            name: STOCK_NAMES[symbol] || symbol,
+            price,
+            change: Number(values[1]) || 0
+        };
+    }).filter(Boolean);
+    // Keep the configured order whatever order the scanner replies in.
+    return STOCK_SYMBOLS.map(symbol => quotes.find(quote => quote.symbol === symbol)).filter(Boolean);
+}
+
+async function loadStockQuotes(key, signal) {
+    const response = await fetch(
+        `https://api.twelvedata.com/quote?symbol=${STOCK_SYMBOLS.join(',')}&apikey=${encodeURIComponent(key)}`,
+        { signal }
+    );
+    if (!response.ok) throw new Error('Twelve Data request failed');
+    return parseStockQuotes(await response.json());
+}
+
+// Twelve Data answers with one object per symbol (or a single object for one symbol),
+// and with {code, message, status: "error"} when the key is rejected.
+function parseStockQuotes(data) {
+    if (!data || typeof data !== 'object') throw new Error('Unexpected stock response');
+    if (data.status === 'error' || data.code) throw new Error(data.message || 'Stock quote request failed');
+    const items = Array.isArray(data)
+        ? data
+        : Object.values(data).filter(item => item && typeof item === 'object' && item.symbol);
+    const quotes = items.map(item => {
+        const price = Number(item.close ?? item.price ?? item.last);
+        if (!Number.isFinite(price)) return null;
+        const symbol = String(item.symbol).toUpperCase();
+        return {
+            symbol,
+            name: STOCK_NAMES[symbol] || item.name || symbol,
+            price,
+            change: Number(item.percent_change ?? item.change_percent ?? 0) || 0
+        };
+    }).filter(Boolean);
+    // Keep the configured order whatever order the API replies in.
+    return STOCK_SYMBOLS.map(symbol => quotes.find(quote => quote.symbol === symbol)).filter(Boolean);
+}
+
+// The refresh button re-requests whichever tab is showing.
 function refreshPrices() {
     try {
-        const pricesDiv = document.getElementById('cryptoPrices');
-        if (!pricesDiv) return;
-        
-        const button = document.querySelector('.refresh-btn');
-        if (button) {
-            button.disabled = true;
-            setTimeout(() => button.disabled = false, 10000); // Enable after 10s
+        const button = document.querySelector('#cryptoWindow .refresh-btn');
+        const selected = document.querySelector('#cryptoWindow [role="tab"][aria-selected="true"]');
+        const stocks = selected && selected.getAttribute('aria-controls') === 'stocksPanel';
+        const wait = Math.ceil(marketCooldownRemaining(stocks ? 'lastFetchTime:stocks' : 'lastFetchTime:crypto') / 1000);
+        // Say the wait up front rather than flashing "Refreshing..." for a request the
+        // cooldown is about to refuse.
+        if (wait > 0) {
+            marketStatus(`Refreshed a moment ago — try again in ${wait}s`);
+            return;
         }
-        
-        pricesDiv.textContent = 'Loading prices...';
-        fetchCryptoPrices().catch(error => {
+        marketStatus('Refreshing...');
+        const request = stocks ? fetchStockPrices() : fetchCryptoPrices();
+        // Disabled only while a request is in flight; the cooldown was reported above.
+        if (button) {
+            const release = () => { button.disabled = false; };
+            button.disabled = true;
+            request.then(release, release);
+        }
+        request.catch(error => {
             console.error('Refresh error:', error);
-            pricesDiv.textContent = 'Error refreshing prices. Please try again.';
         });
     } catch (error) {
         console.error('Unexpected error:', error);
     }
 }
 
+function selectMarketTab(panelId) {
+    const tabList = document.querySelector('#cryptoWindow .market-tabs');
+    if (!tabList) return;
+    tabList.querySelectorAll('[role="tab"]').forEach(tab => {
+        const selected = tab.getAttribute('aria-controls') === panelId;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        const link = tab.querySelector('a');
+        if (link) link.classList.toggle('active', selected);
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+    });
+}
+
+// Each list fetches once, when it is first shown, and after that only the Refresh
+// button asks for new prices.
+function openMarketPanel(panelId) {
+    const stocks = panelId === 'stocksPanel';
+    const list = document.getElementById(stocks ? 'stockPrices' : 'cryptoPrices');
+    // Prices already on screen stay put: switching tabs or re-opening the window must not
+    // fire another request.
+    if (!list || list.querySelector('.quote-row')) return;
+    const request = stocks ? fetchStockPrices() : fetchCryptoPrices();
+    // A closing window or a dead document must not surface as an unhandled rejection.
+    request.catch(error => console.error('Market load error:', error));
+}
+
+function setupMarketTabs() {
+    const tabList = document.querySelector('#cryptoWindow .market-tabs');
+    if (!tabList || tabList.dataset.tabsInitialized) return;
+    tabList.dataset.tabsInitialized = 'true';
+
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"] a'));
+
+    tabList.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        const tab = link && link.closest('[role="tab"]');
+        if (!tab) return;
+        event.preventDefault();
+        selectMarketTab(tab.getAttribute('aria-controls'));
+        openMarketPanel(tab.getAttribute('aria-controls'));
+    });
+
+    tabList.addEventListener('keydown', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        const index = tabs.indexOf(link);
+        let next;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else return;
+        event.preventDefault();
+        next.click();
+        next.focus();
+    });
+}
 
 function openCryptoWindow() {
     const cryptoWindow = document.getElementById('cryptoWindow');
-    if (cryptoWindow) {
-        cryptoWindow.style.display = 'block';
-        if (typeof window.wmRegister === 'function') {
-            window.wmRegister(cryptoWindow);
-        }
-        fetchCryptoPrices();
+    if (!cryptoWindow) return;
+    // Like the other windows, a second click only raises the open window; the panel
+    // loads once, on first open, instead of re-requesting prices on every click.
+    const alreadyOpen = getComputedStyle(cryptoWindow).display !== 'none';
+    cryptoWindow.style.display = 'block';
+    if (typeof window.wmRegister === 'function') {
+        window.wmRegister(cryptoWindow);
     }
+    setupMarketTabs();
+    if (alreadyOpen) return;
+    const selected = cryptoWindow.querySelector('[role="tab"][aria-selected="true"]');
+    openMarketPanel(selected && selected.getAttribute('aria-controls'));
 }
 
     // contact form handling

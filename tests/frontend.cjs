@@ -232,9 +232,125 @@ test('crypto requests deduplicate and failed requests release their timeout', as
         reject(Error('Offline')); await settle();
         assert.equal(f.timers.size, 1); // Only clock.
         assert.match(f.d.getElementById('cryptoPrices').textContent, /Offline/);
-        f.w.fetch = async () => ({ok: true, json: async () => ({bitcoin: {usd: 123, usd_24h_change: 2}})});
+        f.w.fetch = async () => ({ok: true, json: async () => ([
+            {symbol: 'btc', name: 'Bitcoin', current_price: 123, price_change_percentage_24h: 2}
+        ])});
         await f.w.fetchCryptoPrices();
         assert.match(f.d.getElementById('cryptoPrices').textContent, /Bitcoin/);
+    } finally { f.dom.window.close(); }
+});
+
+test('markets window lists five coins and five stocks, and switches between them', async () => {
+    // CoinGecko's market-cap list over-fetches, then drops stablecoins: USDT and USDC
+    // sitting at $1.00 would otherwise take two of the five rows.
+    const f = await fixture();
+    try {
+        const coins = [
+            {symbol: 'usdt', name: 'Tether', current_price: 0.9994, price_change_percentage_24h: -0.04},
+            {symbol: 'btc', name: 'Bitcoin', current_price: 59038, price_change_percentage_24h: -0.36},
+            {symbol: 'usdc', name: 'USDC', current_price: 0.9995, price_change_percentage_24h: -0.02},
+            {symbol: 'eth', name: 'Ethereum', current_price: 1654.8, price_change_percentage_24h: 1.34},
+            {symbol: 'bnb', name: 'BNB', current_price: 552.45, price_change_percentage_24h: 0.79},
+            {symbol: 'sol', name: 'Solana', current_price: 78.2, price_change_percentage_24h: 2.1},
+            {symbol: 'xrp', name: 'XRP', current_price: 1.02, price_change_percentage_24h: -1.2},
+            {symbol: 'doge', name: 'Dogecoin', current_price: 0.0001234, price_change_percentage_24h: 0.5}
+        ];
+        const stocks = Object.fromEntries(['AAPL', 'AMZN', 'GOOGL', 'MSFT', 'NVDA']
+            .map((symbol, index) => [symbol, {symbol, close: String(100 + index), percent_change: String(index)}]));
+        // The keyless scanner replies out of order, as {s: 'NASDAQ:NVDA', d: [price, change]}.
+        const scanner = {data: ['GOOGL', 'NVDA', 'AAPL', 'MSFT', 'AMZN']
+            .map((symbol, index) => ({s: `NASDAQ:${symbol}`, d: [200 + index, index - 2]}))};
+        f.w.fetch = async (url, options = {}) => {
+            f.requests.push({url, ...options});
+            if (url.includes('coingecko')) return {ok: true, json: async () => coins};
+            if (url.includes('scanner.tradingview.com')) return {ok: true, json: async () => scanner};
+            return {ok: true, json: async () => stocks};
+        };
+
+        f.click('.desktop [data-window="crypto"]'); await settle();
+        const rowsIn = id => [...f.d.querySelectorAll(`#${id} .quote-row`)];
+        assert.equal(rowsIn('cryptoPrices').length, 5);
+        assert.deepEqual(rowsIn('cryptoPrices').map(r => r.querySelector('strong').textContent),
+            ['BTC', 'ETH', 'BNB', 'SOL', 'XRP']);
+        assert.equal(rowsIn('cryptoPrices')[0].querySelector('.quote-price').textContent, '$59,038');
+        assert.match(rowsIn('cryptoPrices')[0].querySelector('.price-down').textContent, /-0.36% 24h/);
+        assert.match(f.requests[0].url, /coins\/markets.*order=market_cap_desc/);
+
+        f.click('#cryptoWindow .market-tabs a[href="#stocksPanel"]'); await settle();
+        assert.equal(f.d.getElementById('stocksPanel').hidden, false);
+        assert.equal(f.d.getElementById('cryptoPanel').hidden, true);
+        assert.equal(f.d.querySelector('#cryptoWindow [aria-controls="stocksPanel"]').getAttribute('aria-selected'), 'true');
+        // No key configured: the keyless scanner still fills the tab, in configured order.
+        assert.deepEqual(rowsIn('stockPrices').map(r => r.querySelector('strong').textContent),
+            ['NVDA', 'MSFT', 'AAPL', 'AMZN', 'GOOGL']);
+        assert.equal(rowsIn('stockPrices')[0].querySelector('.quote-price').textContent, '$201.00');
+        assert.match(rowsIn('stockPrices')[0].querySelector('.price-down').textContent, /-1.00% today/);
+        const scannerRequest = f.requests.find(request => request.url.includes('scanner.tradingview.com'));
+        assert.equal(scannerRequest.method, 'POST');
+        assert.match(scannerRequest.body, /NASDAQ:NVDA/);
+        assert.match(f.d.getElementById('marketStatus').textContent, /TradingView/);
+        // The reminder to upgrade to the documented feed lives under the list.
+        assert.match(f.d.querySelector('#stocksPanel .market-note-stocks').textContent, /Twelve Data/);
+
+        // A configured key switches the same five symbols to Twelve Data.
+        f.w.STOCK_API_KEY = 'test-key';
+        f.w.localStorage.removeItem('lastFetchTime:stocks');
+        await settle();
+        await f.w.fetchStockPrices();
+        assert.deepEqual(rowsIn('stockPrices').map(r => r.querySelector('strong').textContent),
+            ['NVDA', 'MSFT', 'AAPL', 'AMZN', 'GOOGL']);
+        assert.match(f.requests.at(-1).url, /quote\?symbol=NVDA,MSFT,AAPL,AMZN,GOOGL&apikey=test-key/);
+        assert.match(f.d.getElementById('marketStatus').textContent, /Twelve Data/);
+
+        f.click('#cryptoWindow .market-tabs a[href="#cryptoPanel"]');
+        assert.equal(f.d.getElementById('cryptoPanel').hidden, false);
+        // Prices already on screen survive a tab round-trip.
+        assert.equal(rowsIn('cryptoPrices').length, 5);
+
+        // Nothing re-requests prices that are already on screen: not a tab switch, not a
+        // second click on the desktop icon (which only raises the open window).
+        const loaded = f.requests.length;
+        f.click('#cryptoWindow .market-tabs a[href="#stocksPanel"]');
+        f.click('#cryptoWindow .market-tabs a[href="#cryptoPanel"]');
+        f.click('.desktop [data-window="crypto"]');
+        await settle();
+        assert.equal(f.requests.length, loaded, 'tab switches and icon re-clicks reuse the prices on screen');
+
+        // Refresh inside the cooldown reports the wait without a "Refreshing..." flash.
+        f.w.localStorage.setItem('lastFetchTime:crypto', String(Date.now()));
+        const status = f.d.getElementById('marketStatus');
+        const seen = [];
+        const watcher = new f.w.MutationObserver(() => seen.push(status.textContent));
+        watcher.observe(status, {childList: true, characterData: true, subtree: true});
+        f.click('#cryptoWindow .refresh-btn');
+        await settle();
+        watcher.disconnect();
+        assert.equal(f.requests.length, loaded, 'the cooldown refuses the request');
+        assert.match(status.textContent, /try again in \d+s/);
+        assert.ok(!seen.includes('Refreshing...'), 'no Refreshing... flash when the cooldown refuses');
+    } finally { f.dom.window.close(); }
+});
+
+test('start menu keeps every shortcut in one two-column grid above Shut Down', async () => {
+    const f = await fixture();
+    try {
+        const menu = f.d.querySelector('.start-menu');
+        const columns = menu.querySelector('.start-menu-columns');
+        assert.ok(columns, 'shortcut grid');
+        assert.equal(columns.querySelectorAll('a').length, 17);
+        // Shut Down is a full-width footer, not a grid cell competing for a column.
+        const footer = menu.querySelector('.start-menu-footer');
+        assert.equal(footer.parentElement, menu);
+        assert.equal(columns.contains(footer), false);
+        const targets = [...columns.querySelectorAll('[data-window]')].map(link => link.dataset.window);
+        assert.equal(new Set(targets).size, targets.length, 'no duplicate window targets');
+        f.click('.start-button');
+        assert.equal(menu.style.display, 'flex');
+        f.click('.start-menu [data-window="crypto"]');
+        assert.equal(f.d.getElementById('cryptoWindow').style.display, 'block');
+        assert.equal(menu.style.display, 'none');
+        // Let the window's on-demand crypto request settle before the DOM goes away.
+        await settle(); await settle();
     } finally { f.dom.window.close(); }
 });
 
