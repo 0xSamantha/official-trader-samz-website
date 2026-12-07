@@ -1,521 +1,1256 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:url" content="https://tradersamz.lol">
-    <meta property="og:type" content="website">
-    <meta name="description" content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments.">
-    <meta name="keywords" content="Samantha, software developer, interactive applications, toolkits, computer vision">
-    <meta name="author" content="Samantha C.">
-    <meta property="og:title" content="Samantha's Page">
-    <meta property="og:description" content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments.">
-    <meta property="og:image" content="https://tradersamz.lol/icons/social-avatar-v2.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1203">
-    <meta property="og:image:height" content="1204">
-    <meta property="og:image:alt" content="Samantha’s pixel-art avatar with pink hair against a teal background">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Samantha's Page">
-    <meta name="twitter:description" content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments.">
-    <meta name="twitter:image" content="https://tradersamz.lol/icons/social-avatar-v2.jpg">
-    <meta name="twitter:image:alt" content="Samantha’s pixel-art avatar with pink hair against a teal background">
-    <title>Samantha's Page</title>
-    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261130-markets1">
-    <link rel="stylesheet" href="https://unpkg.com/98.css">
-</head>
-<body>
-    <!-- Background Layers -->
-    <div id="windows95Background" class="os-background active"></div>
-
-    <!-- Desktop Icons -->
-    <div class="desktop"><a href="#" data-window="hi" class="icon"><img src="icons/mail-sent.png" alt=""><span>Say Hi!</span></a><a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener" class="icon"><img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span></a>
-        <a href="https://0xsamantha.github.io/sam-study-room/" target="_blank" rel="noopener" class="icon"><img src="icons/study-room.svg" alt=""><span>Study Room</span></a>
-        <a href="https://0xsamantha.github.io/tradersamz-fish-finder/" target="_blank" rel="noopener" class="icon"><img src="icons/fish-finder.svg" alt=""><span>Fish Finder</span></a>
-        <a href="#" class="icon" data-window="about">
-            <img src="icons/mycomputer.png" alt="About Me">
-            <span>About Me</span>
-        </a>
-        <a href="https://twitch.tv/tradersams" class="icon" target="_blank" rel="noopener">
-            <img src="icons/twitch.png" alt="Twitch">
-            <span>Twitch</span>
-        </a>
-        <a href="https://github.com/0xSamantha" class="icon" target="_blank" rel="noopener">
-            <img src="icons/terminal.png" alt="GitHub">
-            <span>GitHub</span>
-        </a>
-        <a href="https://dbdtoolkit.xyz" class="icon" target="_blank" rel="noopener">
-            <img src="icons/dbd-toolkit-lossless.png" alt="DBD Toolkit">
-            <span>DBD Toolkit</span>
-        </a>
-        <a href="https://0xsamantha.github.io/stardew-valley-toolkit/" class="icon" target="_blank" rel="noopener">
-            <img src="icons/stardew-toolkit.svg" alt="Stardew Valley Toolkit">
-            <span>Stardew Valley Toolkit</span>
-        </a>
-        <a href="#" class="icon" data-window="projects">
-            <img src="icons/files.png" alt="Portfolio">
-            <span>Portfolio</span>
-        </a>
-        <a href="#" class="icon" data-window="learning">
-            <img src="icons/learningcode.png" alt="Learning">
-            <span>Learning</span>
-        </a>
-        <a href="#" class="icon" data-window="social">
-            <img src="icons/internetexplorer.png" alt="Social">
-            <span>Social</span>
-        </a>
-        <!-- Music shortcut hidden until ready.
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="og:url" content="https://tradersamz.lol">
+        <meta property="og:type" content="website">
+        <meta
+            name="description"
+            content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments."
+        >
+        <meta
+            name="keywords"
+            content="Samantha, software developer, interactive applications, toolkits, computer vision"
+        >
+        <meta name="author" content="Samantha C.">
+        <meta property="og:title" content="Samantha's Page">
+        <meta
+            property="og:description"
+            content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments."
+        >
+        <meta property="og:image" content="https://tradersamz.lol/icons/social-avatar-v2.jpg">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1203">
+        <meta property="og:image:height" content="1204">
+        <meta
+            property="og:image:alt"
+            content="Samantha’s pixel-art avatar with pink hair against a teal background"
+        >
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:title" content="Samantha's Page">
+        <meta
+            name="twitter:description"
+            content="Samantha builds interactive applications, reusable toolkits, and gesture-controlled games and instruments."
+        >
+        <meta name="twitter:image" content="https://tradersamz.lol/icons/social-avatar-v2.jpg">
+        <meta
+            name="twitter:image:alt"
+            content="Samantha’s pixel-art avatar with pink hair against a teal background"
+        >
+        <title>
+            Samantha's Page
+        </title>
+        <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap"
+        >
+        <link rel="stylesheet" href="styles.css?v=20261130-markets1">
+        <link rel="stylesheet" href="https://unpkg.com/98.css">
+    </head>
+    <body>
+        <!-- Background Layers -->
+        <div id="windows95Background" class="os-background active">
+        </div>
+        <!-- Desktop Icons -->
+        <div class="desktop">
+            <a href="#" data-window="hi" class="icon">
+                <img src="icons/mail-sent.png" alt=""><span>Say Hi!</span>
+            </a>
+            <a
+                href="https://0xsamantha.github.io/audio-visualizer/"
+                target="_blank"
+                rel="noopener"
+                class="icon"
+            >
+                <img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span>
+            </a>
+            <a
+                href="https://0xsamantha.github.io/sam-study-room/"
+                target="_blank"
+                rel="noopener"
+                class="icon"
+            >
+                <img src="icons/study-room.svg" alt=""><span>Study Room</span>
+            </a>
+            <a
+                href="https://0xsamantha.github.io/tradersamz-fish-finder/"
+                target="_blank"
+                rel="noopener"
+                class="icon"
+            >
+                <img src="icons/fish-finder.svg" alt=""><span>Fish Finder</span>
+            </a>
+            <a href="#" class="icon" data-window="about">
+                <img src="icons/mycomputer.png" alt="About Me"><span>About Me</span>
+            </a>
+            <a href="https://twitch.tv/tradersams" class="icon" target="_blank" rel="noopener">
+                <img src="icons/twitch.png" alt="Twitch"><span>Twitch</span>
+            </a>
+            <a href="https://github.com/0xSamantha" class="icon" target="_blank" rel="noopener">
+                <img src="icons/terminal.png" alt="GitHub"><span>GitHub</span>
+            </a>
+            <a href="https://dbdtoolkit.xyz" class="icon" target="_blank" rel="noopener">
+                <img src="icons/dbd-toolkit-lossless.png" alt="DBD Toolkit"><span>DBD Toolkit</span>
+            </a>
+            <a
+                href="https://0xsamantha.github.io/stardew-valley-toolkit/"
+                class="icon"
+                target="_blank"
+                rel="noopener"
+            >
+                <img src="icons/stardew-toolkit.svg" alt="Stardew Valley Toolkit"><span>Stardew
+                Valley Toolkit</span>
+            </a>
+            <a href="#" class="icon" data-window="projects">
+                <img src="icons/files.png" alt="Portfolio"><span>Portfolio</span>
+            </a>
+            <a href="#" class="icon" data-window="learning">
+                <img src="icons/learningcode.png" alt="Learning"><span>Learning</span>
+            </a>
+            <a href="#" class="icon" data-window="social">
+                <img src="icons/internetexplorer.png" alt="Social"><span>Social</span>
+            </a>
+            <!-- Music shortcut hidden until ready.
 <a href="#" class="icon" data-window="music">
             <img src="icons/music library.png" alt="Music">
             <span>Music</span>
         </a>
         -->
-        <!-- Player shortcut hidden until ready.
+            <!-- Player shortcut hidden until ready.
 <a href="#" class="icon" data-window="player">
             <img src="icons/music player.png" alt="Player">
             <span>Player</span>
         </a>
         -->
-        <a href="#" class="icon" data-window="services">
-            <img src="icons/services.png" alt="Services">
-            <span>Services</span>
-        </a>
-        <a href="#" class="icon" data-window="referrals">
-            <img src="icons/globe.png" alt="Referral Links">
-            <span>Referral/Other Links</span>
-        </a>
-        <a href="#" class="icon" data-window="crypto">
-            <img src="icons/chart.png" alt="Markets">
-            <span>Markets</span>
-        </a>
-        <a href="#" class="icon" data-window="game">
-            <img src="icons/videogames.png" alt="Dragon Slayer">
-            <span>Dragon Slayer</span>
-            <!---
+            <a href="#" class="icon" data-window="services">
+                <img src="icons/services.png" alt="Services"><span>Services</span>
+            </a>
+            <a href="#" class="icon" data-window="referrals">
+                <img src="icons/globe.png" alt="Referral Links"><span>Referral/Other Links</span>
+            </a>
+            <a href="#" class="icon" data-window="crypto">
+                <img src="icons/chart.png" alt="Markets"><span>Markets</span>
+            </a>
+            <a href="#" class="icon" data-window="game">
+                <img src="icons/videogames.png" alt="Dragon Slayer"><span>Dragon Slayer</span>
+                <!---
         <a href="#" class="icon" data-window="aiCamera">
                 <img src="icons/camera.png" alt="AI Camera">
                 <span>AI Camera</span>
         </a>  
     -->
-        </a>
-        <a href="#" class="icon" data-window="contact">
-            <img src="icons/contact.png" alt="Contact">
-            <span>Contact</span>
-        </a>
-    </div>
-
-    <!-- Main Windows -->
-    <div id="aboutWindow" class="window" role="dialog" aria-label="System Properties">
-        <div class="title-bar">
-          <div class="title-bar-text">System Properties</div>
-          <div class="title-bar-controls">
-            <button class="help-btn" type="button" aria-label="Help"></button>
-            <button class="close-btn" type="button" aria-label="Close"></button>
-          </div>
+            </a>
+            <a href="#" class="icon" data-window="contact">
+                <img src="icons/contact.png" alt="Contact"><span>Contact</span>
+            </a>
         </div>
-        <div class="window-body">
-          <menu role="tablist">
-            <li role="tab" aria-selected="true">
-              <a href="#general">General</a>
-            </li>
-            <li role="tab">
-              <a href="#languages">Languages</a>
-            </li>
-            <li role="tab">
-              <a href="#skills">Skills</a>
-            </li>
-            <li role="tab">
-              <a href="#projects">Portfolio</a>
-            </li>
-          </menu>
-      
-          <!-- General Tab -->
-          <div class="window" role="tabpanel" id="general">
+        <!-- Main Windows -->
+        <div id="aboutWindow" class="window" role="dialog" aria-label="System Properties">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    System Properties
+                </div>
+                <div class="title-bar-controls">
+                    <button class="help-btn" type="button" aria-label="Help">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
             <div class="window-body">
-              <div class="system-info">
-                <div class="computer-icon">
-                  <img src="icons/systems.png" alt="Settings">
+                <menu role="tablist">
+                    <li role="tab" aria-selected="true">
+                        <a href="#general">General</a>
+                    </li>
+                    <li role="tab">
+                        <a href="#languages">Languages</a>
+                    </li>
+                    <li role="tab">
+                        <a href="#skills">Skills</a>
+                    </li>
+                    <li role="tab">
+                        <a href="#projects">Portfolio</a>
+                    </li>
+                </menu>
+                <!-- General Tab -->
+                <div class="window" role="tabpanel" id="general">
+                    <div class="window-body">
+                        <div class="system-info">
+                            <div class="computer-icon">
+                                <img src="icons/systems.png" alt="Settings">
+                            </div>
+                            <div class="info-text">
+                                <div class="info-section">
+                                    <p class="section-title">
+                                        System:
+                                    </p>
+                                    <p class="indent">
+                                        Samantha C.
+                                    </p>
+                                    <p class="indent">
+                                        Software Developer · Computer Vision &amp; Interactive
+                                        Applications
+                                    </p>
+                                    <p class="indent">
+                                        Based in SoCal, CA
+                                    </p>
+                                    <p class="indent">
+                                        I build interactive software that connects code to
+                                        real-world input: camera-based computer vision projects,
+                                        gesture-controlled games and instruments, and browser
+                                        applications.
+                                    </p>
+                                    <p class="indent">
+                                        My recent work explores Python, OpenCV, and MediaPipe for
+                                        visual interaction, alongside JavaScript, HTML, and CSS for
+                                        web tools and interfaces. My instrument projects send MIDI
+                                        to a DAW through Mido/RtMidi, or synthesize audio directly
+                                        with NumPy and SoundDevice.
+                                    </p>
+                                    <p class="indent">
+                                        I enjoy taking an idea from prototype to something people
+                                        can try. I’m interested in opportunities involving computer
+                                        vision, interactive applications, frontend development, and
+                                        creative software.
+                                    </p>
+                                </div>
+                                <br>
+                                <div class="info-section">
+                                    <p class="section-title">
+                                        Status:
+                                    </p>
+                                    <p class="indent">
+                                        Always interested in new opportunities!
+                                    </p>
+                                    <p class="indent">
+                                        Employment · Collaborations · Consulting
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <p class="status-bar-field">
+                            Samz Computer
+                        </p>
+                        <p class="status-bar-field">
+                            Section 1
+                        </p>
+                        <p class="status-bar-field">
+                            CPU Usage: 24%
+                        </p>
+                    </div>
                 </div>
-                <div class="info-text">
-                  <div class="info-section">
-                    <p class="section-title">System:</p>
-                    <p class="indent">Samantha C.</p>
-                    <p class="indent">Software Developer · Computer Vision &amp; Interactive Applications</p>
-                    <p class="indent">Based in SoCal, CA</p>
-                    <p class="indent">I build interactive software that connects code to real-world input: camera-based computer vision projects, gesture-controlled games and instruments, and browser applications.</p>
-                    <p class="indent">My recent work explores Python, OpenCV, and MediaPipe for visual interaction, alongside JavaScript, HTML, and CSS for web tools and interfaces. My instrument projects send MIDI to a DAW through Mido/RtMidi, or synthesize audio directly with NumPy and SoundDevice.</p>
-                    <p class="indent">I enjoy taking an idea from prototype to something people can try. I’m interested in opportunities involving computer vision, interactive applications, frontend development, and creative software.</p>
-                  </div>
-                  <br>
-                  <div class="info-section">
-                    <p class="section-title">Status:</p>
-                    <p class="indent">Always interested in new opportunities!</p>
-                    <p class="indent">Employment · Collaborations · Consulting</p>
-                  </div>
+                <!-- Languages Tab -->
+                <div id="languages" class="window" role="tabpanel" style="display: none">
+                    <div class="window-body">
+                        <div class="collapsible-section">
+                            <div class="tree-view">
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Computer Vision &amp; Audio</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            OpenCV camera capture and image processing
+                                        </li>
+                                        <li>
+                                            MediaPipe hand landmarks
+                                        </li>
+                                        <li>
+                                            Gesture rules: pinch, finger extension, position mapping
+                                        </li>
+                                        <li>
+                                            NumPy audio synthesis, SoundDevice output
+                                        </li>
+                                        <li>
+                                            Mido/RtMidi — MIDI out to a DAW
+                                        </li>
+                                        <li>
+                                            PySide6/Qt desktop interfaces
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Programming Languages</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            JavaScript/TypeScript
+                                        </li>
+                                        <li>
+                                            Python
+                                        </li>
+                                        <li>
+                                            Solidity
+                                        </li>
+                                        <li>
+                                            <em>Familiar with: Rust, C, C++, C#</em>
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Frontend</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            HTML5/CSS3
+                                        </li>
+                                        <li>
+                                            <em>Familiar with: React/Next.js, TailwindCSS</em>
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Backend (familiar with)</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            Node.js/Express.js
+                                        </li>
+                                        <li>
+                                            Django
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Blockchain (earlier work)</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            EVM Development
+                                        </li>
+                                        <li>
+                                            Solana Program Development
+                                        </li>
+                                        <li>
+                                            Web3.js/Ethers.js
+                                        </li>
+                                        <li>
+                                            Solana-py
+                                        </li>
+                                        <li>
+                                            Anchor/Seahorse
+                                        </li>
+                                        <li>
+                                            IPFS/Arweave
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Data Analysis</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            Excel
+                                        </li>
+                                        <li>
+                                            Pandas
+                                        </li>
+                                        <li>
+                                            NumPy
+                                        </li>
+                                        <li>
+                                            Matplotlib
+                                        </li>
+                                        <li>
+                                            Seaborn
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Databases (familiar with)</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            PostgreSQL/MySQL
+                                        </li>
+                                        <li>
+                                            MongoDB
+                                        </li>
+                                    </ul>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-            </div>
-              
-
-
-            <div class="status-bar">
-                <p class="status-bar-field">Samz Computer</p>
-                <p class="status-bar-field">Section 1</p>
-                <p class="status-bar-field">CPU Usage: 24%</p>
-              </div>
-          </div>
-      
-          <!-- Languages Tab -->
-          <div id="languages" class="window" role="tabpanel" style="display: none">
-            <div class="window-body">
-                <div class="collapsible-section">
-                <div class="tree-view">
-                    <details>
-                        <summary><strong style="color: purple">Computer Vision &amp; Audio</strong></summary>
-                        <ul>
-                            <li>OpenCV camera capture and image processing</li>
-                            <li>MediaPipe hand landmarks</li>
-                            <li>Gesture rules: pinch, finger extension, position mapping</li>
-                            <li>NumPy audio synthesis, SoundDevice output</li>
-                            <li>Mido/RtMidi — MIDI out to a DAW</li>
-                            <li>PySide6/Qt desktop interfaces</li>
-                        </ul>
-                    </details>
-
-                    <details>
-                        <summary><strong style="color: purple">Programming Languages</strong></summary>
-                        <ul>
-                            <li>JavaScript/TypeScript</li>
-                            <li>Python</li>
-                            <li>Solidity</li>
-                            <li><em>Familiar with: Rust, C, C++, C#</em></li>
-                        </ul>
-                    </details>
-                    
-                    <details>
-                        <summary><strong style="color: purple">Frontend</strong></summary>
-                        <ul>
-                            <li>HTML5/CSS3</li>
-                            <li><em>Familiar with: React/Next.js, TailwindCSS</em></li>
-                        </ul>
-                    </details>
-                    
-                    <details>
-                        <summary><strong style="color: purple">Backend (familiar with)</strong></summary>
-                        <ul>
-                            <li>Node.js/Express.js</li>
-                            <li>Django</li>
-                        </ul>
-                    </details>
-                    
-                    <details>
-                        <summary><strong style="color: purple">Blockchain (earlier work)</strong></summary>
-                        <ul>
-                            <li>EVM Development</li>
-                            <li>Solana Program Development</li>
-                            <li>Web3.js/Ethers.js</li>
-                            <li>Solana-py</li>
-                            <li>Anchor/Seahorse</li>
-                            <li>IPFS/Arweave</li>
-                        </ul>
-                    </details>
-                    
-                    <details>
-                        <summary><strong style="color: purple">Data Analysis</strong></summary>
-                        <ul>
-                            <li>Excel</li>
-                            <li>Pandas</li>
-                            <li>NumPy</li>
-                            <li>Matplotlib</li>
-                            <li>Seaborn</li>
-                        </ul>
-                    </details>
-                    
-                    <details>
-                        <summary><strong style="color: purple">Databases (familiar with)</strong></summary>
-                        <ul>
-                            <li>PostgreSQL/MySQL</li>
-                            <li>MongoDB</li>
-                        </ul>
-                    </details>
+                <!-- Skills Tab -->
+                <div id="skills" class="window" role="tabpanel" style="display: none">
+                    <div class="window-body">
+                        <div class="collapsible-section">
+                            <div class="tree-view">
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Computer Vision &amp;
+                                        Interactive Media</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            Live camera capture
+                                        </li>
+                                        <li>
+                                            MediaPipe hand landmarks
+                                        </li>
+                                        <li>
+                                            Gesture rules: pinch, finger extension, position mapping
+                                        </li>
+                                        <li>
+                                            Image filtering and color sampling
+                                        </li>
+                                        <li>
+                                            Real-time interaction loops
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Audio &amp; MIDI</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            NumPy synthesis, SoundDevice output
+                                        </li>
+                                        <li>
+                                            Mido/RtMidi — MIDI out to a DAW
+                                        </li>
+                                        <li>
+                                            Qt/PySide6 desktop interfaces
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Frontend Development</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            HTML5/CSS3
+                                        </li>
+                                        <li>
+                                            JavaScript ES6+
+                                        </li>
+                                        <li>
+                                            Responsive Design
+                                        </li>
+                                        <li>
+                                            UI/UX Implementation
+                                        </li>
+                                        <li>
+                                            CSS Animations
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Technical Skills</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            Component Architecture
+                                        </li>
+                                        <li>
+                                            State Management
+                                        </li>
+                                        <li>
+                                            Version Control
+                                        </li>
+                                        <li>
+                                            Error Handling
+                                        </li>
+                                        <li>
+                                            Performance Optimization
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Project Types</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            <strong>Camera &amp; Interaction</strong>
+                                            <ul>
+                                                <li>
+                                                    Gesture-driven games
+                                                </li>
+                                                <li>
+                                                    Image and color tools
+                                                </li>
+                                                <li>
+                                                    Audio instruments
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>NFT Portfolio</strong>
+                                            <ul>
+                                                <li>
+                                                    Collection Displays
+                                                </li>
+                                                <li>
+                                                    Mint Functions
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>Coin Sites</strong>
+                                            <ul>
+                                                <li>
+                                                    Token Information
+                                                </li>
+                                                <li>
+                                                    Community Sections
+                                                </li>
+                                                <li>
+                                                    DEX Integration
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>Static Websites</strong>
+                                            <ul>
+                                                <li>
+                                                    Landing Pages
+                                                </li>
+                                                <li>
+                                                    Documentation
+                                                </li>
+                                                <li>
+                                                    Contact Forms
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details>
+                                    <summary>
+                                        <strong style="color: purple">Web3 (earlier work)</strong>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            NFT Landing Pages
+                                        </li>
+                                        <li>
+                                            Coin Websites
+                                        </li>
+                                        <li>
+                                            Wallet Integration
+                                        </li>
+                                        <li>
+                                            Minting Interfaces
+                                        </li>
+                                    </ul>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                <!-- Portfolio Tab -->
+                <div class="window" role="tabpanel" id="projects" style="display: none">
+                    <div class="window-body">
+                        <div class="info-section">
+                            <p class="section-title">
+                                <strong>Recent Portfolio:</strong>
+                            </p>
+                            <p class="indent">
+                                Dino Gesture Game — hand landmarks drive a playable runner.
+                            </p>
+                            <p class="indent">
+                                Digital Midi Keyboard — two-octave piano and 16 pads played by
+                                webcam pinch, mouse, or keys, with MIDI out to a DAW.
+                            </p>
+                            <p class="indent">
+                                AIR — a one-hand instrument: hand height sets pitch, finger spread
+                                sets timbre, synthesized locally with NumPy.
+                            </p>
+                            <p class="indent">
+                                Stardew Toolkit &amp; Fieldkit — browser tools for farm planning and
+                                reusable checklists.
+                            </p>
+                            <p class="indent">
+                                I integrate MediaPipe hand landmarks and OpenCV camera processing,
+                                then build the interaction logic and interface around them. These
+                                foundations are credited in the projects; I do not claim to have
+                                created their underlying models.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-      
-          <!-- Skills Tab -->
-          <div id="skills" class="window" role="tabpanel" style="display: none">
-            <div class="window-body">
-                <div class="collapsible-section">
-                <div class="tree-view">
-                    <details>
-                        <summary><strong style="color: purple">Computer Vision &amp; Interactive Media</strong></summary>
-                        <ul>
-                            <li>Live camera capture</li>
-                            <li>MediaPipe hand landmarks</li>
-                            <li>Gesture rules: pinch, finger extension, position mapping</li>
-                            <li>Image filtering and color sampling</li>
-                            <li>Real-time interaction loops</li>
-                        </ul>
-                    </details>
-                    <details>
-                        <summary><strong style="color: purple">Audio &amp; MIDI</strong></summary>
-                        <ul>
-                            <li>NumPy synthesis, SoundDevice output</li>
-                            <li>Mido/RtMidi — MIDI out to a DAW</li>
-                            <li>Qt/PySide6 desktop interfaces</li>
-                        </ul>
-                    </details>
-                    <details>
-                        <summary><strong style="color: purple">Frontend Development</strong></summary>
-                        <ul>
-                            <li>HTML5/CSS3</li>
-                            <li>JavaScript ES6+</li>
-                            <li>Responsive Design</li>
-                            <li>UI/UX Implementation</li>
-                            <li>CSS Animations</li>
-                        </ul>
-                    </details>
-                    <details>
-                        <summary><strong style="color: purple">Technical Skills</strong></summary>
-                        <ul>
-                            <li>Component Architecture</li>
-                            <li>State Management</li>
-                            <li>Version Control</li>
-                            <li>Error Handling</li>
-                            <li>Performance Optimization</li>
-                        </ul>
-                    </details>
-                    <details>
-                        <summary><strong style="color: purple">Project Types</strong></summary>
-                        <ul>
-                            <li><strong>Camera &amp; Interaction</strong>
-                                <ul>
-                                    <li>Gesture-driven games</li>
-                                    <li>Image and color tools</li>
-                                    <li>Audio instruments</li>
-                                </ul>
-                            </li>
-                            <li><strong>NFT Portfolio</strong>
-                                <ul>
-                                    <li>Collection Displays</li>
-                                    <li>Mint Functions</li>
-                                </ul>
-                            </li>
-                            <li><strong>Coin Sites</strong>
-                                <ul>
-                                    <li>Token Information</li>
-                                    <li>Community Sections</li>
-                                    <li>DEX Integration</li>
-                                </ul>
-                            </li>
-                            <li><strong>Static Websites</strong>
-                                <ul>
-                                    <li>Landing Pages</li>
-                                    <li>Documentation</li>
-                                    <li>Contact Forms</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </details>
-                    <details>
-                        <summary><strong style="color: purple">Web3 (earlier work)</strong></summary>
-                        <ul>
-                            <li>NFT Landing Pages</li>
-                            <li>Coin Websites</li>
-                            <li>Wallet Integration</li>
-                            <li>Minting Interfaces</li>
-                        </ul>
-                    </details>
+        <section
+            id="projectsWindow"
+            class="window portfolio-window"
+            role="dialog"
+            aria-label="Portfolio"
+        >
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Portfolio
                 </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
                 </div>
             </div>
-        </div>
-      
-          <!-- Portfolio Tab -->
-          <div class="window" role="tabpanel" id="projects" style="display: none">
-            <div class="window-body">
-              <div class="info-section">
-                <p class="section-title"><strong>Recent Portfolio:</strong></p>
-                <p class="indent">Dino Gesture Game — hand landmarks drive a playable runner.</p><p class="indent">Digital Midi Keyboard — two-octave piano and 16 pads played by webcam pinch, mouse, or keys, with MIDI out to a DAW.</p><p class="indent">AIR — a one-hand instrument: hand height sets pitch, finger spread sets timbre, synthesized locally with NumPy.</p><p class="indent">Stardew Toolkit &amp; Fieldkit — browser tools for farm planning and reusable checklists.</p><p class="indent">I integrate MediaPipe hand landmarks and OpenCV camera processing, then build the interaction logic and interface around them. These foundations are credited in the projects; I do not claim to have created their underlying models.</p>
-              </div>
+            <div class="window-content">
+                <p>
+                    Choose how you’d like to explore my work.
+                </p>
+                <div class="project-folders">
+                    <button data-window="readyProjects"><img src="icons/files.png" alt="">User-Ready
+                    Portfolio
+                    <small>
+                        Open and try in your browser
+                    </small>
+                    </button>
+                    <button data-window="installProjects"><img src="icons/files.png" alt="">
+                    Installable Portfolio
+                    <small>
+                        Source, dependencies, and local setup
+                    </small>
+                    </button>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
+        </section>
+        <section
+            id="readyProjectsWindow"
+            class="window portfolio-window"
+            role="dialog"
+            aria-label="User-Ready Projects"
+        >
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    User-Ready Projects
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <button data-window="projects">← Portfolio</button>
+                <article class="project-card">
+                    <img src="icons/motion-detector.svg" alt="">
+                    <div>
+                        <h3>
+                            Motion Detector
+                        </h3>
+                        <p>
+                            Point a camera, a shared window, or a video file at a scene and get a
+                            box around each region that changed. A drawn demo room shows the
+                            pipeline with no camera and no permission.
+                        </p>
+                        <p class="requirements">
+                            Camera or window share needs localhost or https; the demo room needs
+                            neither. A static server, and ~10 MB of OpenCV WebAssembly on first
+                            load. Boxes mark changed pixels — not people, objects, or a judgement
+                            about what moved.
+                        </p>
+                        <a href="https://0xsamantha.github.io/motion-detector/" target="_blank" rel="noopener">
+                        Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/dbd-toolkit-lossless.png" alt="">
+                    <div>
+                        <h3>
+                            DBD Toolkit
+                        </h3>
+                        <p>
+                            Explore my browser toolkit for Dead by Daylight.
+                        </p>
+                        <a href="https://dbdtoolkit.xyz" target="_blank" rel="noopener">Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/stardew-toolkit.svg" alt="">
+                    <div>
+                        <h3>
+                            Stardew Toolkit
+                        </h3>
+                        <p>
+                            Plan crop profits, browse selected gifts, and track starter checklists.
+                            Farm profiles save on your device.
+                        </p>
+                        <a href="https://0xsamantha.github.io/stardew-valley-toolkit/" target="_blank" rel="noopener">
+                        Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/audio-visualizer.png" alt="">
+                    <div>
+                        <h3>
+                            Audio Visualizer
+                        </h3>
+                        <p>
+                            Explore six visual styles with a demo signal, your own audio file, or
+                            live audio input.
+                        </p>
+                        <p class="requirements">
+                            Microphone permission only for live input; opens in a new tab.
+                        </p>
+                        <a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener">
+                        Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/study-room.svg" alt="">
+                    <div>
+                        <h3>
+                            Study Room
+                        </h3>
+                        <p>
+                            Join my invite-only reading room with a shared focus timer, scheduled
+                            study groups, seats at one table, and a shared video queue. The room
+                            owner keeps the clock for everyone.
+                        </p>
+                        <a href="https://0xsamantha.github.io/sam-study-room/" target="_blank" rel="noopener">
+                        Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/fish-finder.svg" alt="">
+                    <div>
+                        <h3>
+                            Fish Finder
+                        </h3>
+                        <p>
+                            Browse seven San Diego lakes with moon and solunar bite-forecast ratings
+                            for the week ahead. Ratings are relative to the other days in the
+                            window, not a guarantee.
+                        </p>
+                        <a href="https://0xsamantha.github.io/tradersamz-fish-finder/" target="_blank" rel="noopener">
+                        Open Project</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/videogames.png" alt="">
+                    <div>
+                        <h3>
+                            Dragon Slayer
+                        </h3>
+                        <p>
+                            Play the keyboard-driven adventure built into this desktop.
+                        </p>
+                        <button data-window="game">Open Project</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section
+            id="installProjectsWindow"
+            class="window portfolio-window"
+            role="dialog"
+            aria-label="Installable Projects"
+        >
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Installable Projects
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <button data-window="projects">← Portfolio</button>
+                <article class="project-card">
+                    <img src="icons/scanner-1.png" alt="">
+                    <div>
+                        <h3>
+                            Paperboy — Document Scanner
+                        </h3>
+                        <p>
+                            Photograph a page at any angle, drag the four corners if auto-detect is
+                            off, and get a flat, cleaned-up scan as a JPG. Colour, greyscale, or
+                            black and white, with no upload, account, or server.
+                        </p>
+                        <p class="requirements">
+                            Any static server (./serve.sh or python3 -m http.server) opened on
+                            localhost so the camera is allowed. The first load parses ~10 MB of
+                            OpenCV WebAssembly. Produces an image, not text.
+                        </p>
+                        <a href="https://github.com/0xSamantha/doc-scanner#readme" target="_blank" rel="noopener">
+                        View Setup</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/terminal.png" alt="">
+                    <div>
+                        <h3>
+                            Fieldkit
+                        </h3>
+                        <p>
+                            Reuse a dependency-free checklist engine with shared search, filters,
+                            themes, and per-game progress. Add a dataset to build another game
+                            toolkit.
+                        </p>
+                        <p class="requirements">
+                            Download the source and serve dist/ with a static server.
+                        </p>
+                        <a href="https://github.com/0xSamantha/toolkit-builder#readme" target="_blank" rel="noopener">
+                        View Setup</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/terminal.png" alt="">
+                    <div>
+                        <h3>
+                            Dino Gesture Game
+                        </h3>
+                        <p>
+                            Play a local runner with open-hand/fist transitions and timed gestures.
+                            Builds on MediaPipe landmarks and the credited hand-gesture sample.
+                        </p>
+                        <p class="requirements">
+                            Python 3.11, dependencies, and a webcam for gesture control.
+                        </p>
+                        <a href="https://github.com/0xSamantha/dino-gesture-game#readme" target="_blank" rel="noopener">
+                        View Setup</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/terminal.png" alt="">
+                    <div>
+                        <h3>
+                            Digital Midi Keyboard
+                        </h3>
+                        <p>
+                            Play two octaves and percussion pads with pinches, a mouse, or keys.
+                            Send notes to a DAW or hear the built-in synth preview.
+                        </p>
+                        <p class="requirements">
+                            Python 3.11 recommended; macOS 13+ for pinned dependencies. Webcam
+                            optional; a DAW/instrument is needed for external MIDI playback.
+                        </p>
+                        <a href="https://github.com/0xSamantha/digital-midi#readme" target="_blank" rel="noopener">
+                        View Setup</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <img src="icons/terminal.png" alt="">
+                    <div>
+                        <h3>
+                            AIR
+                        </h3>
+                        <p>
+                            Shape synthesized pitch and timbre with your hand. My gesture mappings,
+                            smoothing, synthesis, and reverb build on MediaPipe and OpenCV.
+                        </p>
+                        <p class="requirements">
+                            Python 3.12, dependencies, webcam, and audio output.
+                        </p>
 
-<section id="projectsWindow" class="window portfolio-window" role="dialog" aria-label="Portfolio"><div class="title-bar"><div class="title-bar-text">Portfolio</div><div class="title-bar-controls"><button class="min-btn" type="button" aria-label="Minimize"></button><button class="max-btn" type="button" aria-label="Maximize"></button><button class="close-btn" type="button" aria-label="Close"></button></div></div><div class="window-content"><p>Choose how you’d like to explore my work.</p><div class="project-folders"><button data-window="readyProjects"><img src="icons/files.png" alt="">User-Ready Portfolio<small>Open and try in your browser</small></button><button data-window="installProjects"><img src="icons/files.png" alt="">Installable Portfolio<small>Source, dependencies, and local setup</small></button></div></div></section><section id="readyProjectsWindow" class="window portfolio-window" role="dialog" aria-label="User-Ready Portfolio"><div class="title-bar"><div class="title-bar-text">User-Ready Portfolio</div><div class="title-bar-controls"><button class="min-btn" type="button" aria-label="Minimize"></button><button class="max-btn" type="button" aria-label="Maximize"></button><button class="close-btn" type="button" aria-label="Close"></button></div></div><div class="window-content"><button data-window="projects">← Portfolio</button><article class="project-card"><img src="icons/motion-detector.svg" alt=""><div><h3>Motion Detector</h3><p>Point a camera, a shared window, or a video file at a scene and get a box around each region that changed. A drawn demo room shows the pipeline with no camera and no permission.</p><p class="requirements">Camera or window share needs localhost or https; the demo room needs neither. A static server, and ~10 MB of OpenCV WebAssembly on first load. Boxes mark changed pixels — not people, objects, or a judgement about what moved.</p><a href="https://0xsamantha.github.io/motion-detector/" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/dbd-toolkit-lossless.png" alt=""><div><h3>DBD Toolkit</h3><p>Explore my browser toolkit for Dead by Daylight.</p><a href="https://dbdtoolkit.xyz" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/stardew-toolkit.svg" alt=""><div><h3>Stardew Toolkit</h3><p>Plan crop profits, browse selected gifts, and track starter checklists. Farm profiles save on your device.</p><a href="https://0xsamantha.github.io/stardew-valley-toolkit/" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/audio-visualizer.png" alt=""><div><h3>Audio Visualizer</h3><p>Explore six visual styles with a demo signal, your own audio file, or live audio input.</p><p class="requirements">Microphone permission only for live input; opens in a new tab.</p><a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/study-room.svg" alt=""><div><h3>Study Room</h3><p>Join my invite-only reading room with a shared focus timer, scheduled study groups, seats at one table, and a shared video queue. The room owner keeps the clock for everyone.</p><a href="https://0xsamantha.github.io/sam-study-room/" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/fish-finder.svg" alt=""><div><h3>Fish Finder</h3><p>Browse seven San Diego lakes with moon and solunar bite-forecast ratings for the week ahead. Ratings are relative to the other days in the window, not a guarantee.</p><a href="https://0xsamantha.github.io/tradersamz-fish-finder/" target="_blank" rel="noopener">Open Project</a></div></article><article class="project-card"><img src="icons/videogames.png" alt=""><div><h3>Dragon Slayer</h3><p>Play the keyboard-driven adventure built into this desktop.</p><button data-window="game">Open Project</button></div></article></div></section><section id="installProjectsWindow" class="window portfolio-window" role="dialog" aria-label="Installable Portfolio"><div class="title-bar"><div class="title-bar-text">Installable Portfolio</div><div class="title-bar-controls"><button class="min-btn" type="button" aria-label="Minimize"></button><button class="max-btn" type="button" aria-label="Maximize"></button><button class="close-btn" type="button" aria-label="Close"></button></div></div><div class="window-content"><button data-window="projects">← Portfolio</button><article class="project-card"><img src="icons/scanner-1.png" alt=""><div><h3>Paperboy — Document Scanner</h3><p>Photograph a page at any angle, drag the four corners if auto-detect is off, and get a flat, cleaned-up scan as a JPG. Colour, greyscale, or black and white, with no upload, account, or server.</p><p class="requirements">Any static server (./serve.sh or python3 -m http.server) opened on localhost so the camera is allowed. The first load parses ~10 MB of OpenCV WebAssembly. Produces an image, not text.</p><a href="https://github.com/0xSamantha/doc-scanner#readme" target="_blank" rel="noopener">View Setup</a></div></article><article class="project-card"><img src="icons/terminal.png" alt=""><div><h3>Fieldkit</h3><p>Reuse a dependency-free checklist engine with shared search, filters, themes, and per-game progress. Add a dataset to build another game toolkit.</p><p class="requirements">Download the source and serve dist/ with a static server.</p><a href="https://github.com/0xSamantha/toolkit-builder#readme" target="_blank" rel="noopener">View Setup</a></div></article><article class="project-card"><img src="icons/terminal.png" alt=""><div><h3>Dino Gesture Game</h3><p>Play a local runner with open-hand/fist transitions and timed gestures. Builds on MediaPipe landmarks and the credited hand-gesture sample.</p><p class="requirements">Python 3.11, dependencies, and a webcam for gesture control.</p><a href="https://github.com/0xSamantha/dino-gesture-game#readme" target="_blank" rel="noopener">View Setup</a></div></article><article class="project-card"><img src="icons/terminal.png" alt=""><div><h3>Digital Midi Keyboard</h3><p>Play two octaves and percussion pads with pinches, a mouse, or keys. Send notes to a DAW or hear the built-in synth preview.</p><p class="requirements">Python 3.11 recommended; macOS 13+ for pinned dependencies. Webcam optional; a DAW/instrument is needed for external MIDI playback.</p><a href="https://github.com/0xSamantha/digital-midi#readme" target="_blank" rel="noopener">View Setup</a></div></article><article class="project-card"><img src="icons/terminal.png" alt=""><div><h3>AIR</h3><p>Shape synthesized pitch and timbre with your hand. My gesture mappings, smoothing, synthesis, and reverb build on MediaPipe and OpenCV.</p><p class="requirements">Python 3.12, dependencies, webcam, and audio output.</p><a href="https://github.com/0xSamantha/gc-digital-instrument#readme" target="_blank" rel="noopener">View Setup</a></div></article></div></section><section id="hiWindow" class="window portfolio-window" role="dialog" aria-label="Say Hi!"><div class="title-bar"><div class="title-bar-text">Say Hi!</div><div class="title-bar-controls"><button class="min-btn" type="button" aria-label="Minimize"></button><button class="max-btn" type="button" aria-label="Maximize"></button><button class="close-btn" type="button" aria-label="Close"></button></div></div><div class="window-content"><p>Leave a little hello.</p><p class="hi-total"><output id="hiTotal" aria-label="Shared hello total">—</output></p><button id="hiButton" disabled>Say Hi!</button><p id="hiStatus" role="status" aria-live="polite">Connecting to the shared counter…</p></div></section>    <div id="learningWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Learning Resources</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+                        <a
+                            href="https://github.com/0xSamantha/gc-digital-instrument#readme"
+                            target="_blank"
+                            rel="noopener"
+                        >View Setup</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="hiWindow" class="window portfolio-window" role="dialog" aria-label="Say Hi!">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Say Hi!
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <p>
+                    Leave a little hello.
+                </p>
+                <p class="hi-total">
+                    <output id="hiTotal" aria-label="Shared hello total">
+                        —
+                    </output>
+                </p>
+                <button id="hiButton" disabled>Say Hi!</button>
+                <p id="hiStatus" role="status" aria-live="polite">
+                    Connecting to the shared counter…
+                </p>
+            </div>
+        </section>
+        <div id="learningWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Learning Resources
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>
+                    Helpful Resources
+                </h2>
+                <br>
+                <p>
+                    If you're looking to get into web3 development and don't know where to start
+                    here are some useful resources that have been personally helpful to me
+                    throughout my journey!
+                </p>
+                <br>
+                <h3>
+                    Web3 Development
+                </h3>
+                <h4>
+                    'Gamified' Learning
+                </h4>
+                <h5>
+                    (best kind of learning?)
+                </h5>
+                <ul>
+                    <li>
+                        <a href="https://cryptozombies.io/" target="_blank" rel="noopener">
+                        CryptoZombies</a> - awesome for Solidity and a few other select chains
+                    </li>
+                    <li>
+                        <a href="https://beta.solpg.io/tutorials" target="_blank" rel="noopener">
+                        sol.pg</a> - Go-to for Solana
+                    </li>
+                    <li>
+                        <a href="https://web3.freecodecamp.org/web3" target="_blank" rel="noopener">
+                        freeCodeCamp Web3</a> - seperate section of fCC made specifically for web3!
+                    </li>
+                    <li>
+                        <a href="https://ethernaut.openzeppelin.com/" target="_blank" rel="noopener">
+                        OpenZeppelin's Ethernet</a> - game for learning Web3/Solidity, requires
+                        metamask to play
+                    </li>
+                </ul>
+                <br>
+                <h4>
+                    General Web3 Resources
+                </h4>
+                <h5>
+                    (for when you want to go more in-depth (locked in))
+                </h5>
+                <ul>
+                    <li>
+                        <a href="https://solana.com/" target="_blank" rel="noopener">Solana Website</a>
+                        and their <a href="https://www.youtube.com/c/SolanaFndn" target="_blank" rel="noopener">
+                        YouTube Channel</a> - in-depth Solana courses and guides, straight from the
+                        source. love how much time they put into educating, genuinely.
+                    </li>
+                    <li>
+                        <a href="https://university.alchemy.com/" target="_blank" rel="noopener">
+                        Alchemy University</a> - comprehensive Solidity and general programming
+                        learning,
+                    </li>
+                    <li>
+                        <a href="https://ethereum.org/en/developers/" target="_blank" rel="noopener">
+                        Ethereum Developer Guides</a> - straight from the source
+                    </li>
+                    <li>
+                        <a href="https://docs.openzeppelin.com/learn/" target="_blank" rel="noopener">
+                        Open Zeppelin Learn</a> - guide on smart contracts
+                    </li>
+                </ul>
+                <br>
+                <h4>
+                    Regular Programming Resources
+                </h4>
+                <h5>
+                    (because we've all been there, seriously)
+                </h5>
+                <ul>
+                    <li>
+                        <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">
+                        freeCodeCamp</a> - my personal favorite, tons of free courses!
+                    </li>
+                    <li>
+                        <a href="https://www.theodinproject.com/" target="_blank" rel="noopener">The
+                        Odin Project</a> - great for full-stack development, learning the technical
+                        and real-world aspects of working as a developer
+                    </li>
+                    <li>
+                        <a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a>
+                        - perfect for practicing your problem-solving skills
+                    </li>
+                    <li>
+                        <a href="https://www.codecademy.com/" target="_blank" rel="noopener">
+                        Codecademy</a> - interactive learning for various programming languages
+                    </li>
+                </ul>
+                <br>
+                <h4>
+                    if you ever get stuck or need some advice, feel free to reach out. you're
+                    amazing ily! 👩‍💻👨‍💻
+                </h4>
             </div>
         </div>
-        <div class="window-content">
-            <h2>Helpful Resources</h2>
-            <br>
-            <p>If you're looking to get into web3 development and don't know where to start here are some useful resources that have been personally helpful to me throughout my journey!</p>
-            <br>
-            <h3>Web3 Development</h3>
-            
-            <h4>'Gamified' Learning</h4>
-            <h5>(best kind of learning?)</h5>
-            <ul>
-                <li><a href="https://cryptozombies.io/" target="_blank" rel="noopener">CryptoZombies</a> - awesome for Solidity and a few other select chains</li>
-                <li><a href="https://beta.solpg.io/tutorials" target="_blank" rel="noopener">sol.pg</a> - Go-to for Solana</li>
-                <li><a href="https://web3.freecodecamp.org/web3" target="_blank" rel="noopener">freeCodeCamp Web3</a> - seperate section of fCC made specifically for web3!</li>
-                <li><a href="https://ethernaut.openzeppelin.com/" target="_blank" rel="noopener">OpenZeppelin's Ethernet</a> - game for learning Web3/Solidity, requires metamask to play</li>
-            </ul>
-            <br>
-            <h4>General Web3 Resources</h4>
-            <h5>(for when you want to go more in-depth (locked in))</h5>
-            <ul>
-                <li><a href="https://solana.com/" target="_blank" rel="noopener">Solana Website</a> and their <a href="https://www.youtube.com/c/SolanaFndn" target="_blank" rel="noopener">YouTube Channel</a> - in-depth Solana courses and guides, straight from the source. love how much time they put into educating, genuinely.</li>
-                <li><a href="https://university.alchemy.com/" target="_blank" rel="noopener">Alchemy University</a> - comprehensive Solidity and general programming learning,  </li>
-                <li><a href="https://ethereum.org/en/developers/" target="_blank" rel="noopener">Ethereum Developer Guides</a> - straight from the source</li>
-                <li><a href="https://docs.openzeppelin.com/learn/" target="_blank" rel="noopener">Open Zeppelin Learn</a> - guide on smart contracts</li>
-            </ul>
-            <br>
-            <h4>Regular Programming Resources</h4>
-            <h5>(because we've all been there, seriously)</h5>
-            <ul>
-                <li><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a> - my personal favorite, tons of free courses!</li>
-                <li><a href="https://www.theodinproject.com/" target="_blank" rel="noopener">The Odin Project</a> - great for full-stack development, learning the technical and real-world aspects of working as a developer</li>
-                <li><a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a> - perfect for practicing your problem-solving skills</li>
-                <li><a href="https://www.codecademy.com/" target="_blank" rel="noopener">Codecademy</a> - interactive learning for various programming languages</li>
-            </ul>
-            <br>
-            <h4>if you ever get stuck or need some advice, feel free to reach out. you're amazing ily! 👩‍💻👨‍💻</h4>
-        </div>
-    </div>
-
-    <div id="musicWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Music</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+        <div id="musicWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Music
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>
+                    Music
+                </h2>
+                <br>
+                <p>
+                    Coming Soon...
+                </p>
             </div>
         </div>
-        <div class="window-content">
-            <h2>Music</h2>
-            <br>
-            <p>Coming Soon...</p>
-        </div>
-    </div>
-    <div id="playerWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Player</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+        <div id="playerWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Player
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>
+                    Player
+                </h2>
+                <br>
+                <p>
+                    Coming Soon...
+                </p>
             </div>
         </div>
-        <div class="window-content">
-            <h2>Player</h2>
-            <br>
-            <p>Coming Soon...</p>
-        </div>
-    </div>
-    <div id="servicesWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Freelance Services</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+        <div id="servicesWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Freelance Services
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <h2>
+                    My Services
+                </h2>
+                <br>
+                <ul>
+                    <li>
+                        <strong>Computer vision prototypes</strong> — camera-based demos for hand
+                        tracking, gesture interaction, and visual input.
+                    </li>
+                    <li>
+                        <strong>Image processing tools</strong> — small utilities for image
+                        transformation, color detection, and related visual workflows.
+                    </li>
+                    <li>
+                        <strong>Interactive applications</strong> — games, instruments, and creative
+                        tools that respond to camera, keyboard, or mouse input.
+                    </li>
+                    <li>
+                        <strong>Frontend implementation</strong> — responsive web interfaces and
+                        interactive browser tools in HTML, CSS, and JavaScript.
+                    </li>
+                    <li>
+                        <strong>Blockchain prototypes</strong> — selected smart contract and Web3
+                        experiments; scope and chains discussed individually.
+                    </li>
+                </ul>
+                <br>
+                <p>
+                    <strong>Also available:</strong> mobile app development, coin and NFT pages,
+                    token and market creation, LP tools.
+                </p>
+                <br>
+                <p>
+                    <strong>Earlier Web3 work:</strong> Ethereum smart contracts and Solana programs
+                    — quoted per project, based on scope and chain.
+                </p>
+                <br>
+                <p>
+                    I take on focused prototypes and small projects. Contact me for more information
+                    on pricing and availability.
+                </p>
             </div>
         </div>
-        <div class="window-content">
-            <h2>My Services</h2>
-            <br>
-            <ul>
-                <li><strong>Computer vision prototypes</strong> — camera-based demos for hand tracking, gesture interaction, and visual input.</li>
-                <li><strong>Image processing tools</strong> — small utilities for image transformation, color detection, and related visual workflows.</li>
-                <li><strong>Interactive applications</strong> — games, instruments, and creative tools that respond to camera, keyboard, or mouse input.</li>
-                <li><strong>Frontend implementation</strong> — responsive web interfaces and interactive browser tools in HTML, CSS, and JavaScript.</li>
-                <li><strong>Blockchain prototypes</strong> — selected smart contract and Web3 experiments; scope and chains discussed individually.</li>
-            </ul>
-            <br>
-            <p><strong>Also available:</strong> mobile app development, coin and NFT pages, token and market creation, LP tools.</p>
-            <br>
-            <p><strong>Earlier Web3 work:</strong> Ethereum smart contracts and Solana programs — quoted per project, based on scope and chain.</p>
-            <br>
-            <p>I take on focused prototypes and small projects. Contact me for more information on pricing and availability.</p>
-        </div>
-    </div>
-    <div id="referralsWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Referral/Other Links</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+        <div id="referralsWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Referral/Other Links
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <h3>
+                    Referral & Other Links
+                </h3>
+                <br>
+                <ul>
+                    <li>
+                        <strong>Tidus Wallet (Partnered)</strong> A fully decentralized and
+                        multi-chain wallet! Available on iOS & Android as well:
+                        <a href="https://tiduswallet.com/refer?ref=tradersamz" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                    <li>
+                        <strong>Stars Arena:</strong>
+                        <a href="https://starsarena.com/tradersamz" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                    <li>
+                        <strong>Farcaster:</strong>
+                        <a href="https://warpcast.com/tradersamz" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                    <li>
+                        <strong>Trojan on Solana trading bot ***</strong> (10% off fees with this
+                        code):
+                        <a href="https://t.me/diomedes_trojanbot?start=r-tradersamz" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                    <li>
+                        <strong>BullX trading bot</strong> (early access to BullX & 10% off fees):
+                        <a href="https://t.me/BullxBetaBot?start=access_75KKYDRQ8VR" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                    <li>
+                        <strong>Bonk trading bot</strong> (10% off fees with this code):
+                        <a href="https://t.me/bonkbot_bot?start=ref_he308" target="_blank" rel="noopener">
+                        here</a>
+                    </li>
+                </ul>
             </div>
         </div>
-        <div class="window-content">
-            <h3>Referral & Other Links</h3>
-            <br>
-            <ul>
-                <li><strong>Tidus Wallet (Partnered)</strong> A fully decentralized and multi-chain wallet! Available on iOS & Android as well: <a href="https://tiduswallet.com/refer?ref=tradersamz" target="_blank" rel="noopener">here</a></li>
-                <li><strong>Stars Arena:</strong> <a href="https://starsarena.com/tradersamz" target="_blank" rel="noopener">here</a></li>
-                <li><strong>Farcaster:</strong> <a href="https://warpcast.com/tradersamz" target="_blank" rel="noopener">here</a></li>
-                <li><strong>Trojan on Solana trading bot ***</strong> (10% off fees with this code): <a href="https://t.me/diomedes_trojanbot?start=r-tradersamz" target="_blank" rel="noopener">here</a></li>
-                <li><strong>BullX trading bot</strong> (early access to BullX & 10% off fees): <a href="https://t.me/BullxBetaBot?start=access_75KKYDRQ8VR" target="_blank" rel="noopener">here</a></li>
-                <li><strong>Bonk trading bot</strong> (10% off fees with this code): <a href="https://t.me/bonkbot_bot?start=ref_he308" target="_blank" rel="noopener">here</a></li>
-            </ul>
-        </div>
-    </div>
-
-    <div id="cryptoWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">
-                Markets
+        <div id="cryptoWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Markets
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
             </div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
-            </div>
-        </div>
-        <div class="window-content">
-            <menu role="tablist" class="market-tabs">
-                <li role="tab" aria-selected="true" aria-controls="cryptoPanel"><a href="#cryptoPanel" class="active">Crypto</a></li>
-                <li role="tab" aria-selected="false" aria-controls="stocksPanel"><a href="#stocksPanel">Stocks</a></li>
-            </menu>
-            <div class="market-toolbar">
-                <button class="refresh-btn" type="button">Refresh Prices</button>
-                <span id="marketStatus" class="market-status" role="status" aria-live="polite"></span>
-            </div>
-            <div id="cryptoPanel" role="tabpanel" aria-label="Top five cryptocurrencies by market cap">
-                <div id="cryptoPrices" class="quote-list">Loading prices...</div>
-            </div>
-            <div id="stocksPanel" role="tabpanel" aria-label="Top five US stocks by market cap" hidden>
-                <div id="stockPrices" class="quote-list">Loading prices...</div>
-            </div>
-        </div>
-    </div>
-
-    <div id="gameWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Dragon Slayer</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+            <div class="window-content">
+                <menu role="tablist" class="market-tabs">
+                    <li role="tab" aria-selected="true" aria-controls="cryptoPanel">
+                        <a href="#cryptoPanel" class="active">Crypto</a>
+                    </li>
+                    <li role="tab" aria-selected="false" aria-controls="stocksPanel">
+                        <a href="#stocksPanel">Stocks</a>
+                    </li>
+                </menu>
+                <div class="market-toolbar">
+                    <button class="refresh-btn" type="button">
+                        Refresh Prices
+                    </button>
+                    <span id="marketStatus" class="market-status" role="status" aria-live="polite"></span>
+                </div>
+                <div
+                    id="cryptoPanel"
+                    role="tabpanel"
+                    aria-label="Top five cryptocurrencies by market cap"
+                >
+                    <div id="cryptoPrices" class="quote-list">
+                        Loading prices...
+                    </div>
+                </div>
+                <div
+                    id="stocksPanel"
+                    role="tabpanel"
+                    aria-label="Top five US stocks by market cap"
+                    hidden
+                >
+                    <div id="stockPrices" class="quote-list">
+                        Loading prices...
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="window-content">
-            <iframe data-src="/game/game.html" title="Dragon Slayer game" width="100%" height="100%" frameborder="0"></iframe>
+        <div id="gameWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Dragon Slayer
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="window-content">
+                <iframe
+                    data-src="/game/game.html"
+                    title="Dragon Slayer game"
+                    width="100%"
+                    height="100%"
+                    frameborder="0"
+                >
+                </iframe>
+            </div>
         </div>
-    </div>
-<!---
+        <!---
     <div id="aiCameraWindow" class="window">
                 <div class="title-bar">
                   <div class="title-bar-text">AI Camera</div>
@@ -528,148 +1263,245 @@
                 <div class="window-content">
                   <p>Click below to start image generation using your camera.</p>
                   <button class="submit-btn" onclick="startCameraProcess()">Start Camera</button>
-                  <video id="cameraPreview" width="100%" autoplay playsinline style="display:none; margin-top: 10px;"></video>
+                  <video
+                      id="cameraPreview"
+                      width="100%"
+                      autoplay
+                      playsinline
+                      style="display:none; margin-top: 10px;"
+                  ></video>
                   <p id="cameraStatus" style="margin-top: 10px;"></p>
                 </div>
               </div>
             -->
-
-    <div id="contactWindow" class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">Contact Me</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
-            </div>
-        </div>
-        <div class="window-content">
-            <h2>Get in Touch</h2><p>I’d love to hear about employment opportunities, collaborations, and interesting software projects—especially interactive tools, computer vision, and creative applications.</p>
-            <div class="contact-info">
-            </div>
-            <h3>Send a Message</h3>
-            <br>
-            <form id="contactForm" action="https://formspree.io/f/mnnadeky" method="POST">
-                <div class="form-group">
-                    <label for="name">Name:</label>
-                    <input type="text" id="name" name="name" required>
+        <div id="contactWindow" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">
+                    Contact Me
                 </div>
-                <div class="form-group">
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
                 </div>
-                <div class="form-group">
-                    <label for="reason">Subject:</label>
-                    <div class="subject-buttons">
-                        <button type="button" class="subject-btn" data-reason="services">Services</button>
-                        <button type="button" class="subject-btn" data-reason="personal">Personal</button>
-                        <button type="button" class="subject-btn" data-reason="other">Other</button>
+            </div>
+            <div class="window-content">
+                <h2>
+                    Get in Touch
+                </h2>
+                <p>
+                    I’d love to hear about employment opportunities, collaborations, and interesting
+                    software projects—especially interactive tools, computer vision, and creative
+                    applications.
+                </p>
+                <div class="contact-info">
+                </div>
+                <h3>
+                    Send a Message
+                </h3>
+                <br>
+                <form id="contactForm" action="https://formspree.io/f/mnnadeky" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name:</label><input type="text" id="name" name="name" required>
                     </div>
-                    <input type="hidden" id="reason" name="reason">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message:</label>
-                    <textarea id="message" name="message" required></textarea>
-                </div>
-                <!-- spam prevention -->
-                <input type="text" name="_honey" style="display:none">
-                <!-- disable captcha -->
-                <input type="hidden" name="_captcha" value="false">
-                <!-- prevent redirect -->
-                <input type="hidden" name="_next" value="false">
-                <div class="form-group">
-                    <button type="submit" class="submit-btn">Send</button>
-                </div>
-                <div id="formStatus" class="form-status"></div>
-            </form>
+                    <div class="form-group">
+                        <label for="email">Email:</label><input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reason">Subject:</label>
+                        <div class="subject-buttons">
+                            <button type="button" class="subject-btn" data-reason="services">
+                            Services</button><button type="button" class="subject-btn" data-reason="personal">
+                            Personal</button><button type="button" class="subject-btn" data-reason="other">
+                            Other</button>
+                        </div>
+                        <input type="hidden" id="reason" name="reason">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label><textarea id="message" name="message" required></textarea>
+                    </div>
+                    <!-- spam prevention -->
+                    <input type="text" name="_honey" style="display:none">
+                    <!-- disable captcha -->
+                    <input type="hidden" name="_captcha" value="false">
+                    <!-- prevent redirect -->
+                    <input type="hidden" name="_next" value="false">
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn">Send</button>
+                    </div>
+                    <div id="formStatus" class="form-status">
+                    </div>
+                </form>
+            </div>
         </div>
-    </div>
-
-    <!-- Taskbar and Start Menu -->
-    <div class="menu-bar"></div>
-
-    <div class="taskbar">
-        <button class="start-button">Start</button>
-        <div class="dock"></div>
-        <div id="clock" class="taskbar-clock"></div>
-    </div>
-
-    <div id="startMenu" class="start-menu">
-        <div class="start-menu-columns"><a href="#" data-window="hi"><img src="icons/mail-sent.png" alt=""><span>Say Hi!</span></a><a href="https://0xsamantha.github.io/audio-visualizer/" target="_blank" rel="noopener"><img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span></a>
-        <a href="https://0xsamantha.github.io/sam-study-room/" target="_blank" rel="noopener"><img src="icons/study-room.svg" alt=""><span>Study Room</span></a>
-        <a href="https://0xsamantha.github.io/tradersamz-fish-finder/" target="_blank" rel="noopener"><img src="icons/fish-finder.svg" alt=""><span>Fish Finder</span></a>
-        <a href="#" data-window="about"><img src="icons/mycomputer.png" alt="About Me"><span>About Me</span></a>
-        <a href="https://twitch.tv/tradersams" target="_blank" rel="noopener"><img src="icons/twitch.png" alt="Twitch"><span>Twitch</span></a>
-        <a href="https://github.com/0xSamantha" target="_blank" rel="noopener"><img src="icons/terminal.png" alt="GitHub"><span>GitHub</span></a>
-        <a href="https://dbdtoolkit.xyz" target="_blank" rel="noopener"><img src="icons/dbd-toolkit-lossless.png" alt="DBD Toolkit"><span>DBD Toolkit</span></a>
-        <a href="https://0xsamantha.github.io/stardew-valley-toolkit/" target="_blank" rel="noopener"><img src="icons/stardew-toolkit.svg" alt="Stardew Valley Toolkit"><span>Stardew Valley Toolkit</span></a>
-        <a href="#" data-window="projects"><img src="icons/files.png" alt="Portfolio"><span>Portfolio</span></a>
-        <a href="#" data-window="learning"><img src="icons/learningcode.png" alt="Learning"><span>Learning</span></a>
-        <a href="#" data-window="social"><img src="icons/internetexplorer.png" alt="Social"><span>Social</span></a>
-        <!-- Music shortcut hidden until ready.
+        <!-- Taskbar and Start Menu -->
+        <div class="menu-bar">
+        </div>
+        <div class="taskbar">
+            <button class="start-button">Start</button>
+            <div class="dock">
+            </div>
+            <div id="clock" class="taskbar-clock">
+            </div>
+        </div>
+        <div id="startMenu" class="start-menu">
+            <div class="start-menu-columns">
+                <a href="#" data-window="hi">
+                    <img src="icons/mail-sent.png" alt=""><span>Say Hi!</span>
+                </a>
+                <a
+                    href="https://0xsamantha.github.io/audio-visualizer/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <img src="icons/audio-visualizer.png" alt=""><span>Audio Visualizer</span>
+                </a>
+                <a
+                    href="https://0xsamantha.github.io/sam-study-room/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <img src="icons/study-room.svg" alt=""><span>Study Room</span>
+                </a>
+                <a
+                    href="https://0xsamantha.github.io/tradersamz-fish-finder/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <img src="icons/fish-finder.svg" alt=""><span>Fish Finder</span>
+                </a>
+                <a href="#" data-window="about">
+                    <img src="icons/mycomputer.png" alt="About Me"><span>About Me</span>
+                </a>
+                <a href="https://twitch.tv/tradersams" target="_blank" rel="noopener">
+                    <img src="icons/twitch.png" alt="Twitch"><span>Twitch</span>
+                </a>
+                <a href="https://github.com/0xSamantha" target="_blank" rel="noopener">
+                    <img src="icons/terminal.png" alt="GitHub"><span>GitHub</span>
+                </a>
+                <a href="https://dbdtoolkit.xyz" target="_blank" rel="noopener">
+                    <img src="icons/dbd-toolkit-lossless.png" alt="DBD Toolkit"><span>DBD Toolkit</span>
+                </a>
+                <a
+                    href="https://0xsamantha.github.io/stardew-valley-toolkit/"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <img src="icons/stardew-toolkit.svg" alt="Stardew Valley Toolkit"><span>Stardew
+                    Valley Toolkit</span>
+                </a>
+                <a href="#" data-window="projects">
+                    <img src="icons/files.png" alt="Portfolio"><span>Portfolio</span>
+                </a>
+                <a href="#" data-window="learning">
+                    <img src="icons/learningcode.png" alt="Learning"><span>Learning</span>
+                </a>
+                <a href="#" data-window="social">
+                    <img src="icons/internetexplorer.png" alt="Social"><span>Social</span>
+                </a>
+                <!-- Music shortcut hidden until ready.
 <a href="#" data-window="music"><img src="icons/music library.png" alt="Music"><span>Music</span></a>
         -->
-        <!-- Player shortcut hidden until ready.
+                <!-- Player shortcut hidden until ready.
 <a href="#" data-window="player"><img src="icons/music player.png" alt="Player"><span>Player</span></a>
         -->
-        <a href="#" data-window="services"><img src="icons/services.png" alt="Services"><span>Services</span></a>
-        <a href="#" data-window="referrals"><img src="icons/globe.png" alt="Referral Links"><span>Referral/Other Links</span></a>
-        <a href="#" data-window="crypto"><img src="icons/chart.png" alt="Markets"><span>Markets</span></a>
-        <a href="#" data-window="game"><img src="icons/videogames.png" alt="Dragon Slayer"><span>Dragon Slayer</span></a>
-        <!--<a href="#" data-window="aiCamera"><img src="icons/camera.png" alt="AI Camera"><span>AI Camera</span></a>-->
-        <a href="#" data-window="contact"><img src="icons/contact.png" alt="Contact"><span>Contact</span></a>
-        </div>
-        <div class="start-menu-footer">
-            <a href="#" class="shut-down-option"><img src="icons/shutdown.png" alt="Shut Down"><span>Shut Down</span></a>
-        </div>
-    </div>
-
-    <!-- Shutdown Dialog -->
-    <div id="shut-down-dialog" class="shut-down-dialog">
-        <div class="title-bar">
-            <div class="title-bar-text">Shut Down Windows</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+                <a href="#" data-window="services">
+                    <img src="icons/services.png" alt="Services"><span>Services</span>
+                </a>
+                <a href="#" data-window="referrals">
+                    <img src="icons/globe.png" alt="Referral Links"><span>Referral/Other Links</span>
+                </a>
+                <a href="#" data-window="crypto">
+                    <img src="icons/chart.png" alt="Markets"><span>Markets</span>
+                </a>
+                <a href="#" data-window="game">
+                    <img src="icons/videogames.png" alt="Dragon Slayer"><span>Dragon Slayer</span>
+                </a>
+                <!--
+                    <a href="#" data-window="aiCamera">
+                        <img src="icons/camera.png" alt="AI Camera">
+                        <span>AI Camera</span>
+                    </a>
+                -->
+                <a href="#" data-window="contact">
+                    <img src="icons/contact.png" alt="Contact"><span>Contact</span>
+                </a>
+            </div>
+            <div class="start-menu-footer">
+                <a href="#" class="shut-down-option"><img src="icons/shutdown.png" alt="Shut Down"><span>
+                Shut Down</span></a>
             </div>
         </div>
-        <div class="window-content">
-            <p>Are you sure you want to shut down?</p>
-            <div class="button-group">
-                <button id="shut-down-btn" type="button">Shut Down</button>
-                <button id="cancel-btn" type="button">Cancel</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="ieWindowTemplate" style="display: none;">
-        <div class="window ie-window">
+        <!-- Shutdown Dialog -->
+        <div id="shut-down-dialog" class="shut-down-dialog">
             <div class="title-bar">
-            <div class="title-bar-text">Internet Explorer - MySpace</div>
-            <div class="title-bar-controls">
-                <button class="min-btn" type="button" aria-label="Minimize"></button>
-                <button class="max-btn" type="button" aria-label="Maximize"></button>
-                <button class="close-btn" type="button" aria-label="Close"></button>
+                <div class="title-bar-text">
+                    Shut Down Windows
+                </div>
+                <div class="title-bar-controls">
+                    <button class="min-btn" type="button" aria-label="Minimize">
+                    </button>
+                    <button class="max-btn" type="button" aria-label="Maximize">
+                    </button>
+                    <button class="close-btn" type="button" aria-label="Close">
+                    </button>
+                </div>
             </div>
-          </div>
-          <div class="ie-toolbar">
-            <button class="ie-btn" disabled>Back</button>
-            <button class="ie-btn" disabled>Forward</button>
-            <button class="ie-btn" onclick="refreshFriendster()">Refresh</button>
-            <button class="ie-btn" onclick="refreshFriendster()">Home</button>
-            <input type="text" class="ie-address-bar" value="http://www.myspace.com/tradersamz" readonly>
-            <button class="ie-btn" onclick="refreshFriendster()">Go</button>
-          </div>
-          <div class="window-content ie-content">
-            <div class="loading-animation">Loading Friendster...</div>
-          </div>
+            <div class="window-content">
+                <p>
+                    Are you sure you want to shut down?
+                </p>
+                <div class="button-group">
+                    <button id="shut-down-btn" type="button">Shut Down</button><button id="cancel-btn" type="button">
+                    Cancel</button>
+                </div>
+            </div>
         </div>
-      </div>
-      
-      
-    <!-- Friendster Profile Content -->
-    <!-- ============================================================
+        <div id="ieWindowTemplate" style="display: none;">
+            <div class="window ie-window">
+                <div class="title-bar">
+                    <div class="title-bar-text">
+                        Internet Explorer - MySpace
+                    </div>
+                    <div class="title-bar-controls">
+                        <button class="min-btn" type="button" aria-label="Minimize">
+                        </button>
+                        <button class="max-btn" type="button" aria-label="Maximize">
+                        </button>
+                        <button class="close-btn" type="button" aria-label="Close">
+                        </button>
+                    </div>
+                </div>
+                <div class="ie-toolbar">
+                    <button class="ie-btn" disabled>
+                        Back
+                    </button>
+                    <button class="ie-btn" disabled>
+                        Forward
+                    </button>
+                    <button class="ie-btn" onclick="refreshFriendster()">
+                        Refresh
+                    </button>
+                    <button class="ie-btn" onclick="refreshFriendster()">
+                        Home
+                    </button>
+                    <input type="text" class="ie-address-bar" value="http://www.myspace.com/tradersamz" readonly>
+                    <button class="ie-btn" onclick="refreshFriendster()">
+                        Go
+                    </button>
+                </div>
+                <div class="window-content ie-content">
+                    <div class="loading-animation">
+                        Loading Friendster...
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Friendster Profile Content -->
+        <!-- ============================================================
          MySpace-style "Current Favorites" page.
          To update: edit the <li> items in each list below, then set
          data-updated on #favoritesPage to the moment you updated it.
@@ -679,78 +1511,139 @@
          Each visitor sees this time converted to THEIR own timezone,
          just like the desktop clock.
          ============================================================ -->
-    <div id="friendsterContent" style="display: none;">
-        <div class="myspace-profile">
-            <div id="favoritesPage" class="myspace-container" data-updated="2026-06-22T22:37:00-07:00">
-                <div class="myspace-header">✩ Samantha's Current Favorites ✩</div>
-
-                <div class="profile-header">
-                    <img src="icons/sam.JPG" alt="Samantha" class="profile-pic">
-                    <div>
-                        <div class="profile-name">♡ Samantha C. ♡</div>
-                        <div class="profile-mood">mood: tired  &amp; vibing ⚡✨</div>
+        <div id="friendsterContent" style="display: none;">
+            <div class="myspace-profile">
+                <div
+                    id="favoritesPage"
+                    class="myspace-container"
+                    data-updated="2026-06-22T22:37:00-07:00"
+                >
+                    <div class="myspace-header">
+                        ✩ Samantha's Current Favorites ✩
+                    </div>
+                    <div class="profile-header">
+                        <img src="icons/sam.JPG" alt="Samantha" class="profile-pic">
+                        <div>
+                            <div class="profile-name">
+                                ♡ Samantha C. ♡
+                            </div>
+                            <div class="profile-mood">
+                                mood: tired &amp; vibing ⚡✨
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ms-section">
+                        <div class="ms-section-title">
+                            ★ Top 5 Bands/Artists ★
+                        </div>
+                        <ol class="ms-list">
+                            <li>
+                                Mild High Club
+                            </li>
+                            <li>
+                                Mac Demarco
+                            </li>
+                            <li>
+                                Amy Winehouse
+                            </li>
+                            <li>
+                                Misfits
+                            </li>
+                            <li>
+                                The Walters
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="ms-section">
+                        <div class="ms-section-title">
+                            ♫ Top 5 Songs ♫
+                        </div>
+                        <ol class="ms-list">
+                            <li>
+                                Subterranean Homesick Blues (Bob Dylan)
+                            </li>
+                            <li>
+                                5 A.M. (The Millenium)
+                            </li>
+                            <li>
+                                Fantasy (Earth, Wind & Fire)
+                            </li>
+                            <li>
+                                I Never Told You What I Do For a Living (My Chemical Romance)
+                            </li>
+                            <li>
+                                Buddy Holly (Weezer)
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="ms-section">
+                        <div class="ms-section-title">
+                            ✿ Current Cravings ✿
+                        </div>
+                        <ul class="ms-list">
+                            <li>
+                                Carneasada Fries
+                            </li>
+                            <li>
+                                Chocolate Cold Foam
+                            </li>
+                            <li>
+                                McDonald's Hashbrown
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="ms-section">
+                        <div class="ms-section-title">
+                            ✮ Top 5 Games ✮
+                        </div>
+                        <ol class="ms-list">
+                            <li>
+                                Dead by Daylight
+                            </li>
+                            <li>
+                                Fortnite
+                            </li>
+                            <li>
+                                Cities: Skylines
+                            </li>
+                            <li>
+                                Star Wars: The Old Republic
+                            </li>
+                            <li>
+                                SMITE
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="ms-section">
+                        <div class="ms-section-title">
+                            ❀ Current Hobbies &amp; Interests ❀
+                        </div>
+                        <ul class="ms-list">
+                            <li>
+                                Bass &amp; guitar
+                            </li>
+                            <li>
+                                Fishing
+                            </li>
+                            <li>
+                                Puzzles
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="ms-updated">
+                        last updated: <span class="last-updated-time">…</span>
                     </div>
                 </div>
-
-                <div class="ms-section">
-                    <div class="ms-section-title">★ Top 5 Bands/Artists ★</div>
-                    <ol class="ms-list">
-                        <li>Mild High Club</li>
-                        <li>Mac Demarco</li>
-                        <li>Amy Winehouse</li>
-                        <li>Misfits</li>
-                        <li>The Walters</li>
-                    </ol>
-                </div>
-
-                <div class="ms-section">
-                    <div class="ms-section-title">♫ Top 5 Songs ♫</div>
-                    <ol class="ms-list">
-                        <li>Subterranean Homesick Blues (Bob Dylan)</li>
-                        <li>5 A.M. (The Millenium)</li>
-                        <li>Fantasy (Earth, Wind & Fire)</li>
-                        <li>I Never Told You What I Do For a Living (My Chemical Romance)</li>
-                        <li>Buddy Holly (Weezer)</li>
-                    </ol>
-                </div>
-
-                <div class="ms-section">
-                    <div class="ms-section-title">✿ Current Cravings ✿</div>
-                    <ul class="ms-list">
-                        <li>Carneasada Fries</li>
-                        <li>Chocolate Cold Foam</li>
-                        <li>McDonald's Hashbrown</li>
-                    </ul>
-                </div>
-
-                <div class="ms-section">
-                    <div class="ms-section-title">✮ Top 5 Games ✮</div>
-                    <ol class="ms-list">
-                        <li>Dead by Daylight</li>
-                        <li>Fortnite</li>
-                        <li>Cities: Skylines</li>
-                        <li>Star Wars: The Old Republic</li>
-                        <li>SMITE</li>
-                    </ol>
-                </div>
-
-                <div class="ms-section">
-                    <div class="ms-section-title">❀ Current Hobbies &amp; Interests ❀</div>
-                    <ul class="ms-list">
-                        <li>Bass &amp; guitar</li>
-                        <li>Fishing</li>
-                        <li>Puzzles</li>
-                    </ul>
-                </div>
-
-                <div class="ms-updated">last updated: <span class="last-updated-time">…</span></div>
             </div>
         </div>
-    </div>
-
-    <div id="socialPlatformContainer"></div>
-
-    <!-- Scripts -->
-    <script src="scripts.js?v=20261130-markets1"></script><script src="hello-config.js?v=20261110-2"></script><script src="hello.js?v=20261110-perf1"></script>
-</body>
+        <div id="socialPlatformContainer">
+        </div>
+        <!-- Scripts -->
+        <script src="scripts.js?v=20261130-markets1">
+        </script>
+        <script src="hello-config.js?v=20261110-2">
+        </script>
+        <script src="hello.js?v=20261110-perf1">
+        </script>
+    </body>
 </html>
